@@ -7,6 +7,8 @@
   Bike Share Toronto GBFS station_information (City open data portal) -> nearest Bike Share dock
   Wikidata (CC0) restaurants/bars/cafés in the Toronto box + English Wikipedia sitelinks
   Wikimedia pageviews (free REST API) for those articles             -> "fame" + trends signal
+  AGCO open data (Open Government Licence – Ontario): liquor sales licences, manufacturers,
+    liquor applications in public notice -> "licensed", BYOW, brewery/winery/distillery, opening soon
 """
 import io
 import json
@@ -100,8 +102,18 @@ def wikidata():
     json.dump(items, open(RAW / "wikidata.json", "w"))
 
 
+AGCO = ["OpenDataLiquorSalesLicences_En", "OpenDataManufacturersLicences_En", "LiquorApplicationsUndergoingPublicNotice"]
+
+
+def agco():
+    out = RAW / "agco"
+    out.mkdir(exist_ok=True)
+    for f in AGCO:
+        get(f"https://www.agco.ca/sites/default/files/opendata/{f}.csv", out / f"{f}.csv")
+
+
 if __name__ == "__main__":
     RAW.mkdir(parents=True, exist_ok=True)
-    which = sys.argv[1:] or ["city", "bikeshare", "wikidata"]
+    which = sys.argv[1:] or ["city", "bikeshare", "wikidata", "agco"]
     for w in which:
         globals()[w]()

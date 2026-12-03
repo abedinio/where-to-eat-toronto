@@ -8,13 +8,16 @@ const daysSince = (iso) => (iso ? (Date.now() - new Date(iso + "T12:00:00").getT
 const km = (a, b, c, d) => { const R = 6371, p = Math.PI / 180, x = Math.sin((c - a) * p / 2) ** 2 + Math.cos(a * p) * Math.cos(c * p) * Math.sin((d - b) * p / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
 const PRICE = ["", "$", "$$", "$$$", "$$$$"];
 const MICH = { "2star": "Michelin ★★", "1star": "Michelin ★", bib: "Bib Gourmand", recommended: "Michelin Recommended" };
-const LISTS = { michelin: "MICHELIN Guide", c100: "Canada's 100 Best", c100_new: "Canada's Best New", na50: "North America's 50 Best", la_liste: "La Liste", opentable: "OpenTable Top 100 Canada", foodism: "Foodism Toronto", toronto_life: "Toronto Life" };
+const LISTS = { michelin: "MICHELIN Guide", c100: "Canada's 100 Best", c100_new: "Canada's Best New", na50: "North America's 50 Best", la_liste: "La Liste", opentable: "OpenTable Top 100 Canada", foodism: "Foodism Toronto", toronto_life: "Toronto Life", c50bars: "Canada's 50 Best Bars", na50bars: "North America's 50 Best Bars", acbn: "Air Canada Best New Restaurants", michelin_award: "MICHELIN special awards" };
+const XC = { c50bars: ["Canada's 50 Best Bars", "Canada 50 Bars"], na50bars: ["North America's 50 Best Bars", "N.A. 50 Bars"], acbn: ["Air Canada Best New Restaurants", "Air Canada Best New"], michelin_award: ["MICHELIN special award", "Michelin"] };
+const xcText = ([l, d, k]) => l === "michelin_award" ? d : (k ? "#" + k : "") + (d ? (k ? " · " : "") + d : "");
+const isAlc = (r) => r.alc === "yes" || r.v === "bar" || !!r.lq;
 const GPRICE = { PRICE_LEVEL_INEXPENSIVE: 1, PRICE_LEVEL_MODERATE: 2, PRICE_LEVEL_EXPENSIVE: 3, PRICE_LEVEL_VERY_EXPENSIVE: 4 };
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
 // ---------------------------------------------------------------------------------------- state
 const DEF = () => ({ q: "", cuisines: [], price: [], venue: [], diet: [], nb: "", dist: 0, open: "", at: "19:00", day: -1,
-  knownHours: false, patio: false, res: false, groups: false, kids: false, dogs: false, wc: false, alc: false, late: false,
+  knownHours: false, patio: false, res: false, groups: false, kids: false, dogs: false, wc: false, alc: false, late: false, byow: false, maker: false, delivery: false, takeaway: false, wifi: false,
   michelin: false, critic: false, isNew: false, trending: false, gem: false, hideWarn: false, hideClosed: false,
   hideChains: false, station: false, bike: false, classic: false, wiki: false, minConf: "", preset: "" });
 let F = Object.assign(DEF(), store.get("wse.filters", {}));
@@ -58,7 +61,12 @@ function matches(r) {
   if (F.kids && !r.kid) return false;
   if (F.dogs && !["yes", "outside", "leashed"].includes(r.dog)) return false;
   if (F.wc && !["yes", "limited"].includes(r.wc)) return false;
-  if (F.alc && !(r.alc === "yes" || r.v === "bar")) return false;
+  if (F.alc && !isAlc(r)) return false;
+  if (F.byow && !r.byo) return false;
+  if (F.maker && !r.mk) return false;
+  if (F.delivery && !["yes", "only"].includes(r.dl)) return false;
+  if (F.takeaway && !["yes", "only"].includes(r.tk)) return false;
+  if (F.wifi && r.wf !== "yes") return false;
   if (F.late && Hours.lateNight(r.hrs) !== true) return false;
   if (F.michelin && !r.mi) return false;
   if (F.critic && r.K == null && !r.ot) return false;
@@ -121,6 +129,7 @@ function badges(r) {
   if (r.cn) b.push(`<span class="bd cr">Best New #${r.cn}</span>`);
   if (r.fo) b.push(`<span class="bd cr">Foodism #${r.fo}</span>`);
   if (r.ll) b.push(`<span class="bd cr">La Liste ${r.ll}</span>`);
+  for (const x of r.xc || []) b.push(`<span class="bd ${x[0] === "michelin_award" ? "mi" : "cr"}">${esc(XC[x[0]][1] + " " + xcText(x))}</span>`);
   if (r.ot) b.push(`<span class="bd">OpenTable Top 100</span>`);
   if (r.B >= 90) b.push(`<span class="bd bz">Trending</span>`);
   if (r.nw && daysSince(r.fs) <= 183) b.push(`<span class="bd bz">New</span>`);
@@ -129,6 +138,8 @@ function badges(r) {
   if (r.pa) b.push(`<span class="bd">Patio</span>`);
   if (isClassic(r)) b.push(`<span class="bd" title="${r.wy ? "Founded (Wikidata)" : "First DineSafe inspection on record"}">Since ${sinceYear(r)}</span>`);
   if (r.wk) b.push(`<span class="bd">Wikipedia</span>`);
+  if (r.mk) b.push(`<span class="bd" title="AGCO manufacturer's licence at this address">${esc(r.mk.replace(" (OSM)", ""))}</span>`);
+  if (r.byo) b.push(`<span class="bd" title="AGCO Bring-Your-Own Wine endorsement">BYOW</span>`);
   if (r.c6) b.push(`<span class="bd warn" title="Conditional pass in the last 6 months">⚠ Inspection</span>`);
   if (r.x12) b.push(`<span class="bd bad" title="Closed by DineSafe in the last 12 months">⛔ Closed by inspector (12 mo)</span>`);
   return b.join("");
@@ -200,7 +211,9 @@ function renderFilters() {
     ${toggle("patio", "Patio", c((r) => r.pa))}${toggle("res", "Takes reservations", c((r) => ["yes", "recommended", "required"].includes(r.res)))}
     ${toggle("groups", "Groups (30+ seats)", c((r) => r.g30))}${toggle("kids", "Kids", c((r) => r.kid))}
     ${toggle("dogs", "Dogs", c((r) => ["yes", "outside", "leashed"].includes(r.dog)))}${toggle("wc", "Wheelchair access", c((r) => ["yes", "limited"].includes(r.wc)))}
-    ${toggle("alc", "Alcohol", c((r) => r.alc === "yes" || r.v === "bar"))}</div>
+    ${toggle("alc", "Alcohol (incl. AGCO licence)", c(isAlc))}${toggle("byow", "Bring your own wine", c((r) => r.byo))}
+    ${toggle("maker", "Brewery, winery or distillery", c((r) => r.mk))}${toggle("takeaway", "Takeaway", c((r) => ["yes", "only"].includes(r.tk)))}
+    ${toggle("delivery", "Delivery", c((r) => ["yes", "only"].includes(r.dl)))}${toggle("wifi", "Wi-Fi", c((r) => r.wf === "yes"))}</div>
     <p class="note">Counts show how many places have the attribute in open data. OpenStreetMap coverage is partial, so a missing tag means “unknown”, not “no”.</p></fieldset>
   <fieldset><legend>Critics, buzz & discovery</legend><div class="chips">
     ${toggle("michelin", "Michelin", c((r) => r.mi))}${toggle("critic", "Any critic list", c((r) => r.K != null || r.ot))}
@@ -262,7 +275,7 @@ function initMap() {
   MAP.on("click", "pts", (e) => openDetail(e.features[0].properties.id));
   MAP.on("load", renderMap);
   MAP.on("load", renderSoon);
-  MAP.on("click", "soon", (e) => { const p = e.features[0].properties; new maplibregl.Popup({ offset: 8 }).setLngLat(e.lngLat).setHTML(`<b>Opening soon${p.n ? ": " + esc(p.n) : ""}</b><br>${esc(p.a)}<br>${esc(p.use)} · permit ${esc(p.d)}`).addTo(MAP); });
+  MAP.on("click", "soon", (e) => { const p = e.features[0].properties; new maplibregl.Popup({ offset: 8 }).setLngLat(e.lngLat).setHTML(`<b>Opening soon${p.n ? ": " + esc(p.n) : ""}</b><br>${esc(p.a)}<br>${esc(p.src === "agco" ? "Liquor licence application · objections due " + (p.d || "?") : p.use + " · permit " + p.d)}`).addTo(MAP); });
   MAP.on("mouseenter", "soon", () => { MAP.getCanvas().style.cursor = "pointer"; });
   MAP.on("mouseleave", "soon", () => { MAP.getCanvas().style.cursor = ""; });
   const sl = $("#soonLayer");
@@ -289,6 +302,7 @@ function why(r) {
   if (r.na) bits.push(`#${r.na} on North America's 50 Best`);
   if (r.c1) bits.push(`#${r.c1} on Canada's 100 Best`);
   if (r.fo) bits.push(`#${r.fo} on Foodism's Toronto list`);
+  for (const x of r.xc || []) bits.push(`${XC[x[0]][0]}: ${xcText(x)}${x[3] < 2026 ? ` (${x[3]})` : ""}`);
   if (s.cr) bits.push(`crowd ${Math.round(s.cr.C)} from ${s.cr.nEff.toLocaleString()} reviews`);
   if (r.n30) bits.push(`${r.n30} news mention${r.n30 > 1 ? "s" : ""} in 30 days`);
   if (r.nw && daysSince(r.fs) <= 365) bits.push(`first inspected ${r.fs} (new opening)`);
@@ -307,6 +321,7 @@ function criticRows(r) {
   if (r.cn) rows.push(["Canada's Best New Restaurants", "#" + r.cn, 2026]);
   if (r.ll) rows.push(["La Liste", r.ll + " pts", 2025]);
   if (r.fo) rows.push(["Foodism Toronto", "#" + r.fo, 2026]);
+  for (const x of r.xc || []) rows.push([XC[x[0]][0], xcText(x), x[3]]);
   if (r.ot) rows.push(["OpenTable Top 100 Canada (diner-voted)", "listed", 2026]);
   const links = Object.fromEntries((r.cl || []).map(([l, u]) => [l, u]));
   return rows.length ? `<table class="t"><tr><th>List</th><th>Distinction</th><th>Year</th></tr>${rows.map(([l, d, y]) => `<tr><td>${esc(l)}</td><td>${esc(d)}</td><td class="n">${y}</td></tr>`).join("")}</table>
@@ -318,7 +333,9 @@ function openDetail(id) {
   const parts = [["Crowd", s.cr?.C, W.crowd, s.cr ? `90% interval ${r0(s.cr.lo)}–${r0(s.cr.hi)}` : LIVE_OK ? "no live rating found" : "needs live ratings (Phase 2)"],
     ["Critics", r.K, W.critic, r.K == null ? "not on a tracked list" : "best signal + breadth bonus, decayed by list age"],
     ["Buzz", r.B, W.buzz, r.B == null ? "no news, opening or list-entry signal" : Object.entries(r.bp || {}).map(([k, v]) => `${k.replace("_", " ")} z=${v.toFixed(2)}`).join(", ")]];
-  const attrs = [["Patio", r.pa], ["Wheelchair", r.wc], ["Reservations", r.res], ["Takeaway", r.tk], ["Alcohol", r.alc || (r.v === "bar" ? "yes (bar)" : null)], ["Dogs", r.dog], ["30+ seats", r.g30 ? "yes (City licence)" : null], ["Diet", r.d.join(", ")]].filter(([, v]) => v);
+  const attrs = [["Patio", r.pa], ["Wheelchair", r.wc], ["Reservations", r.res], ["Takeaway", r.tk], ["Delivery", r.dl], ["Wi-Fi", r.wf], ["Drive-through", r.dt === "yes" ? "yes" : null],
+    ["Alcohol", r.lq ? (r.lq === "tied house" ? "yes (AGCO licence, manufacturer's tied house)" : "yes (AGCO liquor licence)") : r.alc || (r.v === "bar" ? "yes (bar)" : null)],
+    ["Bring your own wine", r.byo ? "yes (AGCO endorsement)" : null], ["Makes its own", r.mk], ["Dogs", r.dog], ["30+ seats", r.g30 ? "yes (City licence)" : null], ["Diet", r.d.join(", ")]].filter(([, v]) => v);
   const plat = L ? Object.entries(L).filter(([, v]) => v && v.rating != null).map(([p, v]) => `<tr><td>${{ google: "Google Maps", yelp: "Yelp", tripadvisor: "Tripadvisor" }[p]}</td><td class="n">${v.rating.toFixed(1)} ★</td><td class="n">${v.count.toLocaleString()} reviews</td><td>${v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">open</a>` : ""} ${p === "tripadvisor" ? "<small>(shown, not blended)</small>" : ""}</td></tr>`).join("") : "";
   $("#sheetBody").innerHTML = `
     <p class="meta">${esc([r.c.join(", ") || r.v, r.nb, r.$.price ? PRICE[r.$.price] + (s.priceEst ? " (est.)" : "") : ""].filter(Boolean).join(" · "))}</p>
@@ -334,6 +351,7 @@ function openDetail(id) {
     <h3>Background</h3><dl class="kv">
       ${r.wy ? `<dt>Founded</dt><dd>${esc(r.wy)} <span class="meta">(Wikidata)</span></dd>` : ""}
       ${r.sy ? `<dt>Inspected since</dt><dd>${esc(r.sy)} <span class="meta">(DineSafe, records from 2001)</span></dd>` : ""}
+      ${r.lsy ? `<dt>City licence since</dt><dd>${esc(r.lsy)} <span class="meta">(business licence)</span></dd>` : ""}
       ${r.et ? `<dt>Licensed as</dt><dd>${esc(r.et)}</dd>` : ""}
       ${r.wk ? `<dt>Wikipedia</dt><dd><a href="${esc(r.wk)}" target="_blank" rel="noopener">article</a>${r.pv != null ? ` · ${r.pv.toLocaleString()} views in 30 days` : ""}${r.tz != null ? ` · trend ${r.tz > 0 ? "+" : ""}${r.tz.toFixed(1)}σ` : ""}</dd>` : ""}
       ${r.bk ? `<dt>Bike Share</dt><dd>${esc(r.bk)} (~${r.bkm} min walk)</dd>` : ""}
@@ -375,11 +393,16 @@ function decide() {
   openDetail(pick.id);
   $("#sheetBody").insertAdjacentHTML("afterbegin", `<p class="live-bar"><b>Decided for you</b> from the top ${pool.length} matches (weighted by score²). Why this one: ${esc(why(pick))}</p>`);
 }
+function soonList(xs, title, note) {
+  return xs.length ? `<h3>${esc(title)} (${xs.length})</h3><p class="note">${esc(note)}</p>
+    <ol class="soon">${xs.map((x) => `<li><b>${esc(x.n || x.use)}</b> — ${esc(x.a)} <span class="meta">· ${esc(x.d || "")} · ${esc(x.st)}</span><br><span class="meta">${esc(x.desc)}</span></li>`).join("")}</ol>` : "";
+}
 function openSoon() {
   $("#sheetBody").innerHTML = `<h2 id="sheetTitle">Opening soon</h2>
-    <p class="why">${SOON.length} spaces with an active City building permit to become a restaurant, café or bakery, filed in the last 18 months, where no food premises has been inspected since. Blue dots on the map.</p>
-    <ol class="soon">${SOON.map((x) => `<li><b>${esc(x.n || x.use)}</b> — ${esc(x.a)} <span class="meta">· ${esc(x.d)} · ${esc(x.st)}</span><br><span class="meta">${esc(x.desc)}</span></li>`).join("")}</ol>
-    <p class="note">Source: City of Toronto, Building Permits – Active Permits (OGL–Toronto), geocoded with the City's Address Points. A permit is not a promise to open.</p>`;
+    <p class="why">${SOON.length} early signs of an opening. Blue dots on the map.</p>
+    ${soonList(SOON.filter((x) => x.src === "agco"), "New liquor licence applications (AGCO public notice)", "Applications for a new liquor sales licence in the City, open for public objections now.")}
+    ${soonList(SOON.filter((x) => x.src !== "agco"), "Building permits", "Spaces with an active City building permit to become a restaurant, café or bakery, filed in the last 18 months, where no food premises has been inspected since.")}
+    <p class="note">Sources: City of Toronto, Building Permits – Active Permits (OGL–Toronto), geocoded with the City's Address Points; AGCO Liquor Applications Undergoing Public Notice (Open Government Licence – Ontario). An application or permit is not a promise to open.</p>`;
   showSheet();
   if (MAP?.getLayer("soon")) { $("#soonLayer").checked = true; MAP.setLayoutProperty("soon", "visibility", "visible"); }
 }
@@ -411,7 +434,7 @@ function openInsights() {
   <p class="why">${filtered ? `For your current filters: <b>${V.length.toLocaleString()}</b> of ${ALL.length.toLocaleString()} places.` : `All ${ALL.length.toLocaleString()} places in the City of Toronto.`} Change the filters and reopen to compare.</p>
   <div class="kpis">
     <div class="kpi"><b>${cnt((r) => r.nw && daysSince(r.fs) <= 183).toLocaleString()}</b><span>new in the last 6 months</span></div>
-    <div class="kpi"><b>${SOON.length}</b><span>opening soon (permits, citywide)</span></div>
+    <div class="kpi"><b>${SOON.length}</b><span>opening soon (permits + liquor applications, citywide)</span></div>
     <div class="kpi"><b>${cnt((r) => r.K != null).toLocaleString()}</b><span>on a critic list</span></div>
     <div class="kpi"><b>${pct(cnt((r) => r.pa))}</b><span>have a patio</span></div>
     <div class="kpi"><b>${pct(cnt((r) => r.c6))}</b><span>⚠ conditional pass, 6 months</span></div>
@@ -438,7 +461,7 @@ function openAbout() {
   <p>One place to decide where to eat in Toronto. Built ${esc(META.built)} from open data; ${(META.count || 0).toLocaleString()} food-service places inside the City of Toronto.</p>
   <h3>How the score works</h3><ul>
   <li><b>Crowd</b> (live only): each platform's rating is shrunk toward that platform's typical Toronto rating (Bayesian, by review count), turned into a z-score per platform, combined by inverse variance, then mapped to 0–100. Shown with a 90% interval.</li>
-  <li><b>Critics</b>: the strongest listing (Michelin ★ 95, Bib 86, Recommended 78, N.A. 50 Best 94, Canada's 100 Best 70–95 by rank, La Liste ≥ 80, Foodism 72) plus 2 points per extra list, decayed 15% per year of list age. No listing means <i>missing</i>, not zero.</li>
+  <li><b>Critics</b>: the strongest listing (Michelin ★ 95, Bib 86, Recommended 78, N.A. 50 Best 94, Canada's 100 Best 70–95 by rank, La Liste ≥ 80, N.A. 50 Best Bars 90 / 80 for 51–100, Air Canada Best New 86, Canada's 50 Best Bars 68–88 by rank, Foodism 72) plus 2 points per extra list, decayed 15% per year of list age. No listing means <i>missing</i>, not zero.</li>
   <li><b>Buzz</b>: news momentum (last 30 days vs the 90-day rate, from GDELT and local food-media RSS), new openings (first DineSafe inspection within 6–12 months) and new critic entries.</li>
   <li><b>Unified</b> = weighted average of the parts that exist (default 60/30/10, adjustable). Without live ratings it is labelled <i>Open-data score</i>.</li>
   <li>Health inspections are not part of quality: they're shown as ⚠ / ⛔ badges with filters to hide them.</li></ul>
@@ -446,14 +469,15 @@ function openAbout() {
   <li>Overture Maps Places (release ${esc(META.overture_release || "")}; CDLA-Permissive-2.0 / Apache-2.0 by source; includes Foursquare-sourced records).</li>
   <li>© OpenStreetMap contributors, ODbL — cuisine, diet tags, hours, wheelchair, outdoor seating, reservations.</li>
   <li>City of Toronto open data (Open Government Licence – Toronto): DineSafe (inspections since ${esc(META.dinesafe_window_start)}), CaféTO, business licences (patio and seating conditions), 158 neighbourhoods, 25 wards, TTC GTFS.</li>
-  <li>Critic facts entered by hand from public announcements: MICHELIN Guide Toronto & Region 2026, Canada's 100 Best 2026 (+ Best New), North America's 50 Best 2026, La Liste (2025 edition), OpenTable Top 100 Canada 2026, Foodism Toronto 2026. Only names, distinctions, ranks and years are stored.</li>
+  <li>Critic facts entered by hand from public announcements: MICHELIN Guide Toronto & Region 2026, Canada's 100 Best 2026 (+ Best New), North America's 50 Best 2026, La Liste (2025 edition), OpenTable Top 100 Canada 2026, Foodism Toronto 2026, Canada's 50 Best Bars 2026, North America's 50 Best Bars 2026 (1–100), Air Canada's Best New Restaurants (2025 and 2026 Top 10), MICHELIN 2026 special awards. Only names, distinctions, ranks and years are stored.</li>
   <li>News: GDELT DOC 2.0 API and RSS headlines from Toronto food media — counts and links only, never article text.</li>
   <li>DineSafe historical archive 2001–2023 (“inspected since”, establishment type, and a stricter “new” flag), Building Permits – Active with Address Points (“opening soon”), Bike Share Toronto stations (all City of Toronto open data).</li>
+  <li>AGCO open data (Open Government Licence – Ontario): liquor sales licences (licensed, Bring-Your-Own Wine endorsement), manufacturer licences (brewery, winery, distillery) and new liquor licence applications in public notice. ${(META.liquor_licensed || 0).toLocaleString()} places linked to a licence, ${(META.byow || 0).toLocaleString()} with BYOW.</li>
   <li>Wikidata (CC0) and Wikipedia page views (Wikimedia REST API): founding year, article link, and a page-view trend that stands in for Google Trends in the buzz score.</li></ul>
   <h3>Coverage and known gaps</h3><ul>
   <li>Critic rows linked to a place: ${st.linked || 0}; linked to several branches: ${st.ambiguous || 0}; outside the City: ${st.outside_city || 0}; not found in open data: ${st.unlinked || 0} (very new openings).</li>
   <li>Michelin 2026 “Recommended”: only the 11 new entries are included; the 54 returning ones weren't available from a public source we may use.</li>
-  <li>Hours, wheelchair, dogs, kids and reservations come from OpenStreetMap and are patchy. Prices are estimates until live data is on.</li>
+  <li>Hours, wheelchair, dogs, kids, delivery, Wi-Fi and reservations come from OpenStreetMap and are patchy (only a handful of places are tagged for dogs or high chairs). Prices are estimates until live data is on.</li>
   <li>“New” means first DineSafe inspection in the window — an ownership change can also produce a new record.</li></ul>
   <h3>Limitations</h3><ul><li>Ratings reflect each platform's users and moderation, and can be gamed. Small counts are shrunk but still noisy.</li>
   <li>Critic lists cover a few hundred top-end places; most restaurants rely on crowd data.</li><li>Buzz favours distinctive names; generic names are excluded from news matching.</li>

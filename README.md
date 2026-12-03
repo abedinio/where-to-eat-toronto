@@ -37,18 +37,24 @@ Yelp and Tripadvisor are switched off in [config/providers.yaml](config/provider
 | Overture Maps Places, release 2026-11-18.0 (includes Foursquare-sourced records) | base list, categories, brand | 14,239 places linked |
 | OpenStreetMap (Overpass) | cuisine, diet, hours, wheelchair, outdoor seating, reservations | 8,831 linked; hours for 2,105 places |
 | City of Toronto DineSafe (since 2023-11-10) | inspection history, ⚠/⛔ badges, new-opening detection | 10,565 linked |
-| City of Toronto CaféTO + business licences (*extra dataset*) | patios, 30+ seats ("groups") | 1,414 patios |
+| City of Toronto CaféTO + business licences incl. sidewalk cafés (*extra dataset*) | patios, 30+ seats ("groups"), "City licence since" | 1,846 patios; 4,146 with 30+ seats |
 | City neighbourhoods (158), wards (25), TTC GTFS | filters, walk time to the nearest subway or LRT station | — |
-| Critic lists (hand-entered, with source links) | critic score | 145 rows: 126 linked, 2 linked to several branches, 12 outside the City, 5 not found |
+| Critic lists (hand-entered, with source links) | critic score | 184 rows: 161 linked, 2 linked to several branches, 12 outside the City, 9 not found |
 | City DineSafe archive 2001–2023 (*extra*) | "inspected since" year, stricter "new opening" flag, licence type | 17,877 establishments |
-| City building permits (active) + address points (*extra*) | **Opening soon**: permits turning a non-food space into a restaurant, café or bar, filed in the last 18 months, not yet inspected | 142 sites |
+| City building permits (active) + address points (*extra*) | **Opening soon**: permits turning a non-food space into a restaurant, café or bar, filed in the last 18 months, not yet inspected | 142 permits + 11 liquor licence applications |
 | Bike Share Toronto GBFS (*extra*) | nearest dock and walk time, "near Bike Share" filter | 1,076 stations |
 | Wikidata (CC0) + Wikimedia page views (*extra*) | founding year, Wikipedia link, 30-day views, page-view trend added to buzz | 79 of 110 linked |
-| Toronto food-media RSS (Streets of Toronto, Toronto Life, NOW, CP24, Daily Hive) | news buzz | 33 places mentioned in the last ~100 days |
+| AGCO open data: liquor sales licences, manufacturer licences, applications in public notice (*extra*) | "licensed" alcohol filter, Bring-Your-Own Wine, brewery/winery/distillery, opening soon | 3,226 licensed; 699 BYOW; 52 makers; 11 applications |
+| OpenStreetMap extra tags | delivery, Wi-Fi, drive-through, takeaway filters | 138 delivery; 262 Wi-Fi |
+| Toronto food-media RSS (Streets of Toronto, Toronto Life, NOW, CP24, Daily Hive, blogTO, Narcity, Tastet, Edible Toronto) | news buzz | 38 places mentioned in the last ~100 days |
 
 **Insights** (header button) summarises whatever is filtered: new openings per month, busiest and most
 critic-listed neighbourhoods, cuisine mix, ⚠ conditional-pass rates, age of places and most-read on Wikipedia.
 The **Long-standing** preset shows places inspected since 2010 or earlier (or founded then, per Wikidata).
+
+**Critic lists added in this round:** Canada's 50 Best Bars 2026 (21 Toronto bars), North America's 50 Best Bars
+2026 (ranks 1–100), Air Canada's Best New Restaurants (2026 and 2025 Top 10, Toronto entries) and the MICHELIN 2026
+special awards (Sommelier, Young Chef, Exceptional Cocktails, Mindful Voices).
 
 ## Gaps and substitutions
 
@@ -65,6 +71,12 @@ The **Long-standing** preset shows places inspected since 2010 or earlier (or fo
   but in no open dataset yet. Add them with an `add_place` row in [data/overrides.csv](data/overrides.csv).
 * **Opening soon** is inferred from permit text. Some permits are renovations that never open, and the name is
   shown only when the permit description quotes one.
+* **Not added (checked):** Winterlicious 2027's list isn't published yet (the festival runs Jan 29 – Feb 11), and
+  toronto.ca builds the list in the browser, so there is no file to read. The City has no open dataset of food-truck
+  or street-vending locations (the licences carry owners' addresses only). Farmers' markets on data.ontario.ca are
+  just links. 50 Best Discovery and Wine Spectator are searchable websites, not lists. The Toronto Star and Globe
+  feeds refused or returned no items. Very few OSM places carry `dog` (1) or `highchair` (8) tags.
+* **Bars not in open data:** Cry Baby Gallery and XXX (Canada's 50 Best Bars) aren't in any open dataset yet.
 * **Prices** are estimates (from venue type and critic level) until live Google `priceLevel` is available.
 * **Trending:** no place currently reaches Buzz ≥ 90. That needs several news mentions concentrated in the last
   30 days. New openings alone reach about 84.
@@ -83,7 +95,7 @@ web/       index.html, js/app.js (UI), js/score.js (mirror of score.py), js/hour
 config/    score.yaml (all score parameters), providers.yaml
 data/      critics/*.csv, overrides.csv, critic_links.csv (review sheet), restaurants.parquet, …
 docs/      TERMS_CHECKLIST.md
-tests/     score, ER, terms/budget/critics/DineSafe, Playwright UI (48 pass, 1 waits for labels)
+tests/     score, ER, terms/budget/critics/DineSafe, Playwright UI (52 pass, 1 waits for labels)
 ```
 
 Data © City of Toronto (Open Government Licence – Toronto) · © OpenStreetMap contributors (ODbL) · Overture

@@ -70,6 +70,35 @@ foodism = ["DaNico", "Sushi Yugen", "Alo", "Don Alfonso 1890", "Sushi Kiwami", "
            "The Lunch Lady of Saigon", "Hawker", "The Berczy Tavern", "Ricky + Olivia",
            "Stefano's Diner", "MSSM"]
 
+# Canada's 50 Best Bars 2026 (Canada's 100 Best, April 2026). #50: CTV and BlogTO say Sweaty Betty's
+# (En Primeur Club lists Sneaky Dee's); we follow the two news sources.
+C50B = ("https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-"
+        "revealed-which-ones-in-your-city-made-the-cut-2/")
+c50bars = [(2, "Bar Pompette", ""), (4, "Civil Liberties", ""), (5, "Library Bar", "Best Hotel Bar"),
+           (6, "Cry Baby Gallery", ""), (8, "XXX", ""), (10, "Bar Raval", ""), (13, "Suite 115", ""),
+           (14, "No Vacancy", "Best New Bar"), (16, "Civil Works", ""), (22, "Black Dice Cafe", ""),
+           (25, "Doc's Green Door Lounge", ""), (27, "Gift Shop", ""), (28, "Bar Mordecai", ""),
+           (31, "915 Dupont", ""), (38, "416 Snack Bar", ""), (39, "Simpl Things", ""),
+           (42, "Prequel & Co. Apothecary", ""), (47, "Lonely Diner", ""), (48, "Mother", ""),
+           (49, "Cocktail Bar", ""), (50, "Sweaty Betty's", "")]
+# North America's 50 Best Bars 2026: 1-50 (22 Apr 2026) and 51-100 (31 Mar 2026)
+NA50B = "https://www.theworlds50best.com/stories/News/north-americas-50-best-bars-2026-the-list.html"
+NA50B2 = "https://www.the50.com/stories/News/north-americas-50-best-bars-2026-51-100-list.html"
+na50bars = [(8, "Bar Pompette", "no"), (19, "Library Bar", "no"), (22, "Mother", "no"), (29, "Civil Works", "no"),
+            (54, "Civil Liberties", "no"), (69, "Cry Baby Gallery", "no"), (74, "Suite 115", "yes"),
+            (82, "No Vacancy", "yes"), (90, "Slice of Life", "no"), (94, "Bar Mordecai", "no")]
+# Air Canada's Best New Restaurants (enRoute), Toronto entries of the Top 10
+ACBN26 = ("https://streetsoftoronto.com/food/restaurants/toronto-just-got-snubbed-on-air-canadas-new-restaurant-"
+          "list-only-one-lone-restaurant-made-the-cut/")
+ACBN25 = ("https://www.aircanada.com/media/the-air-canada-best-new-restaurant-top-10-list-is-here-spotlighting-"
+          "the-countrys-fresh-and-innovative-culinary-talent/")
+acbn = [(10, "Bar Eugenie", "Best Design", 2026, ACBN26),
+        (3, "aKin", "", 2025, ACBN25), (5, "Maven", "", 2025, ACBN25), (7, "Yan Dining Room", "", 2025, ACBN25)]
+# MICHELIN Guide Toronto & Region 2026 special awards (City of Toronto only; LORE is in Collingwood)
+MAW = "https://www.michelin.com/en/publications/products-and-services/the-michelin-guide-2026-toronto"
+michelin_awards = [("156 ONEFIVESIX", "Exceptional Cocktails Award"), ("20 Victoria", "Sommelier Award"),
+                   ("Golden Horseshoe Barbecue", "Young Chef Award"), ("Antylia", "Mindful Voices")]
+
 
 def write(fname, rows):
     with open(OUT / fname, "w", newline="") as f:
@@ -95,6 +124,15 @@ def main():
                                  for n in opentable])
     write("foodism_2026.csv", [dict(list="foodism", name=n, rank=i + 1, year=2026, city="Toronto",
                                     source_url=FOOD) for i, n in enumerate(foodism)])
+    write("bars_2026.csv",
+          [dict(list="c50bars", name=n, rank=r, distinction=d, year=2026, city="Toronto", source_url=C50B)
+           for r, n, d in c50bars]
+          + [dict(list="na50bars", name=n, rank=r, year=2026, city="Toronto", new_entry=ne,
+                  source_url=NA50B if r <= 50 else NA50B2) for r, n, ne in na50bars])
+    write("aircanada_best_new.csv", [dict(list="acbn", name=n, rank=r, distinction=d, year=y, city="Toronto",
+                                          new_entry="yes", source_url=u) for r, n, d, y, u in acbn])
+    write("michelin_awards_2026.csv", [dict(list="michelin_award", name=n, distinction=d, year=2026,
+                                            city="Toronto", source_url=MAW) for n, d in michelin_awards])
     print("critic CSVs written to", OUT)
 
 

@@ -25,6 +25,11 @@ critic:
     oad_max: 90
     foodism: 72
     toronto_life: 72
+    c50bars_base: 68       # Canada's 50 Best Bars: 68 + 20 * (1 - (k-1)/49)
+    c50bars_span: 20
+    na50bars_top: 90       # North America's 50 Best Bars, 1-50
+    na50bars_long: 80      # 51-100
+    acbn: 86               # Air Canada Best New Restaurants, Top 10
     opentable: 0           # OpenTable is diner-based: crowd-adjacent, shown as a badge, not critic points
   breadth_bonus_per_list: 2
   breadth_max_lists: 3

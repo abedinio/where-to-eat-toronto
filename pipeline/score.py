@@ -73,6 +73,15 @@ def critic_signals(entry, cfg=CFG):
         out.append(("Foodism Toronto", P["foodism"], entry.get("foodism_year")))
     if entry.get("toronto_life"):
         out.append(("Toronto Life", P["toronto_life"], entry.get("toronto_life_year")))
+    for L, _dist, k, yr in entry.get("extra", ()):    # bar lists, Air Canada, Michelin special awards
+        if L == "c50bars":
+            out.append(("Canada's 50 Best Bars", P["c50bars_base"] + P["c50bars_span"] * (1 - (k - 1) / 49), yr))
+        elif L == "na50bars":
+            out.append(("North America's 50 Best Bars", P["na50bars_top"] if k <= 50 else P["na50bars_long"], yr))
+        elif L == "acbn":
+            out.append(("Air Canada Best New", P["acbn"], yr))
+        elif L == "michelin_award" and not m:        # an award implies a Guide listing
+            out.append(("Michelin special award", P["michelin_recommended"], yr))
     return out
 
 

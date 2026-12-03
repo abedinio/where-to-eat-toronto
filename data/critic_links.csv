@@ -1,4 +1,39 @@
 list,name,distinction,rank,score,year,city,new_entry,source_url,status,rids,matched_names
+acbn,Bar Eugenie,Best Design,10,,2026,Toronto,yes,https://streetsoftoronto.com/food/restaurants/toronto-just-got-snubbed-on-air-canadas-new-restaurant-list-only-one-lone-restaurant-made-the-cut/,linked,d7490f07ea,Bar Eugenie @ 89 Harbord St
+acbn,aKin,,3,,2025,Toronto,yes,https://www.aircanada.com/media/the-air-canada-best-new-restaurant-top-10-list-is-here-spotlighting-the-countrys-fresh-and-innovative-culinary-talent/,linked,479c27346b,aKin @ 51 Colborne St
+acbn,Maven,,5,,2025,Toronto,yes,https://www.aircanada.com/media/the-air-canada-best-new-restaurant-top-10-list-is-here-spotlighting-the-countrys-fresh-and-innovative-culinary-talent/,linked,bb1e49cc6d,Maven @ 112 Harbord St Unit-FRONT M5S 1G6
+acbn,Yan Dining Room,,7,,2025,Toronto,yes,https://www.aircanada.com/media/the-air-canada-best-new-restaurant-top-10-list-is-here-spotlighting-the-countrys-fresh-and-innovative-culinary-talent/,unlinked,,
+c50bars,Bar Pompette,,2,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,61a99bb827,Bar Pompette @ 607 College St
+c50bars,Civil Liberties,,4,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,a746b4a801,Civil Liberties @ 878 Bloor St W
+c50bars,Library Bar,Best Hotel Bar,5,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,30bc7b64ae,Library Bar @ 100 Front St W
+c50bars,Cry Baby Gallery,,6,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,unlinked,,
+c50bars,XXX,,8,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,unlinked,,
+c50bars,Bar Raval,,10,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,1cff0ee066,Bar Raval @ 505 College St
+c50bars,Suite 115,,13,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,b996b04b8a,Suite 115 @ 532 College St
+c50bars,No Vacancy,Best New Bar,14,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,2d927a2a49,No Vacancy @ 74 Ossington Ave
+c50bars,Civil Works,,16,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,891593880e,Civil Works @ 497 Richmond St W None M5V 1Y3
+c50bars,Black Dice Cafe,,22,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,dbde048969,Black Dice Cafe @ 1574 Dundas St W
+c50bars,Doc's Green Door Lounge,,25,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,fb31845da6,Doc’s Green Door Lounge @ 3106 Dundas St W
+c50bars,Gift Shop,,27,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,4a9b5e3ef7,Gift Shop @ 89 Ossington Ave
+c50bars,Bar Mordecai,,28,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,ae0dea33a5,Bar Mordecai @ 1272 Dundas St W
+c50bars,915 Dupont,,31,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,5c607eb533,Rooms Coffee | 915 Dupont @ 915 Dupont Street
+c50bars,416 Snack Bar,,38,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,44134d4494,416 Snack Bar @ 181 Bathurst St
+c50bars,Simpl Things,,39,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,5360b215ac,Simpl Things @ 269 Dunn Ave
+c50bars,Prequel & Co. Apothecary,,42,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,9606dc39ad,Prequel and Co. Apothecary @ 1036 Queen St W
+c50bars,Lonely Diner,,47,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,3abe63c5dc,LONELY DINER @ 432 College St None M5T 1T3
+c50bars,Mother,,48,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,dbdb2976c0,Mother Cocktail Bar @ 874 Queen St W
+c50bars,Cocktail Bar,,49,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,6b2cce024d,Cocktail Bar @ 923 Dundas St W
+c50bars,Sweaty Betty's,,50,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/04/30/canadas-best-50-bars-for-the-year-have-been-revealed-which-ones-in-your-city-made-the-cut-2/,linked,16b06e205c,Sweaty Betty's @ 13 Ossington Ave
+na50bars,Bar Pompette,,8,,2026,Toronto,no,https://www.theworlds50best.com/stories/News/north-americas-50-best-bars-2026-the-list.html,linked,61a99bb827,Bar Pompette @ 607 College St
+na50bars,Library Bar,,19,,2026,Toronto,no,https://www.theworlds50best.com/stories/News/north-americas-50-best-bars-2026-the-list.html,linked,30bc7b64ae,Library Bar @ 100 Front St W
+na50bars,Mother,,22,,2026,Toronto,no,https://www.theworlds50best.com/stories/News/north-americas-50-best-bars-2026-the-list.html,linked,dbdb2976c0,Mother Cocktail Bar @ 874 Queen St W
+na50bars,Civil Works,,29,,2026,Toronto,no,https://www.theworlds50best.com/stories/News/north-americas-50-best-bars-2026-the-list.html,linked,891593880e,Civil Works @ 497 Richmond St W None M5V 1Y3
+na50bars,Civil Liberties,,54,,2026,Toronto,no,https://www.the50.com/stories/News/north-americas-50-best-bars-2026-51-100-list.html,linked,a746b4a801,Civil Liberties @ 878 Bloor St W
+na50bars,Cry Baby Gallery,,69,,2026,Toronto,no,https://www.the50.com/stories/News/north-americas-50-best-bars-2026-51-100-list.html,unlinked,,
+na50bars,Suite 115,,74,,2026,Toronto,yes,https://www.the50.com/stories/News/north-americas-50-best-bars-2026-51-100-list.html,linked,b996b04b8a,Suite 115 @ 532 College St
+na50bars,No Vacancy,,82,,2026,Toronto,yes,https://www.the50.com/stories/News/north-americas-50-best-bars-2026-51-100-list.html,linked,2d927a2a49,No Vacancy @ 74 Ossington Ave
+na50bars,Slice of Life,,90,,2026,Toronto,no,https://www.the50.com/stories/News/north-americas-50-best-bars-2026-51-100-list.html,linked,04e03339b8,Slice of Life @ 409 College St
+na50bars,Bar Mordecai,,94,,2026,Toronto,no,https://www.the50.com/stories/News/north-americas-50-best-bars-2026-51-100-list.html,linked,ae0dea33a5,Bar Mordecai @ 1272 Dundas St W
 c100,Quetzal,,4,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,4100e986d3,Quetzal @ 419 College St
 c100,Edulis,,5,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,e039575310,Edulis Restaurant @ 169 Niagara St
 c100,Alo,,7,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,f32550c2a0,Alo @ 163 Spadina Ave.
@@ -111,6 +146,10 @@ michelin,LORE,recommended,,,2026,Collingwood,yes,https://tastet.ca/en/news/miche
 michelin,oddBird,recommended,,,2026,St. Catharines,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,outside_city,,
 michelin,Pho Ngoc Yen,recommended,,,2026,Mississauga,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,outside_city,,
 michelin,Revé,recommended,,,2026,Niagara-on-the-Lake,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,outside_city,,
+michelin_award,156 ONEFIVESIX,Exceptional Cocktails Award,,,2026,Toronto,,https://www.michelin.com/en/publications/products-and-services/the-michelin-guide-2026-toronto,linked,f0d69efcd0,Onefivesix @ 1100 Queen St W
+michelin_award,20 Victoria,Sommelier Award,,,2026,Toronto,,https://www.michelin.com/en/publications/products-and-services/the-michelin-guide-2026-toronto,linked,80ffe6ca22,Restaurant 20 Victoria @ 20 Victoria St
+michelin_award,Golden Horseshoe Barbecue,Young Chef Award,,,2026,Toronto,,https://www.michelin.com/en/publications/products-and-services/the-michelin-guide-2026-toronto,linked,2ae79ebaa3,Golden Horseshoe Barbecue @ 657 Dupont Street
+michelin_award,Antylia,Mindful Voices,,,2026,Toronto,,https://www.michelin.com/en/publications/products-and-services/the-michelin-guide-2026-toronto,linked,7e42de67cf,Antylia @ 1059 Bloor Street West
 na50,Quetzal,,8,,2026,Toronto,no,https://www.theworlds50best.com/stories/News/north-americas-50-best-restaurants-2026-1-50-list.html,linked,4100e986d3,Quetzal @ 419 College St
 na50,Edulis,,25,,2026,Toronto,yes,https://www.theworlds50best.com/stories/News/north-americas-50-best-restaurants-2026-1-50-list.html,linked,e039575310,Edulis Restaurant @ 169 Niagara St
 na50,Mhel,,28,,2026,Toronto,no,https://www.theworlds50best.com/stories/News/north-americas-50-best-restaurants-2026-1-50-list.html,linked,4093898324,Mhel @ 276 Havelock St

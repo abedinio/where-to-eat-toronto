@@ -27,11 +27,17 @@ FEEDS = {
     "torontolife.com": "https://torontolife.com/feed/",
     "cp24.com": "https://www.cp24.com/arc/outboundfeeds/rss/?outputType=xml",
     "dailyhive.com": "https://dailyhive.com/feed/toronto",
+    "blogto.com": "https://feeds.feedburner.com/blogto",
+    "narcity.com": "https://www.narcity.com/feeds/toronto.rss",
+    "tastet.ca": "https://tastet.ca/en/feed/",
+    "ediblecommunities.com": "https://ediblecommunities.com/toronto/feed/",
 }
 UA = {"User-Agent": "where-to-eat-toronto/0.1 (personal open-data dashboard; RSS reader)"}
 
 
-PAGED = {"streetsoftoronto.com", "nowtoronto.com", "torontolife.com", "dailyhive.com"}  # WordPress ?paged=N
+PAGED = {"streetsoftoronto.com", "nowtoronto.com", "torontolife.com", "dailyhive.com", "tastet.ca",
+         "ediblecommunities.com"}  # WordPress ?paged=N
+NEEDS_TORONTO = {"tastet.ca"}   # national/Quebec outlet: count an item only if it mentions Toronto
 BACKFILL_DAYS = 100
 MAX_PAGES = 40
 
@@ -60,7 +66,11 @@ def _fetch_one(dom, url, items):
             if r.status_code != 200:
                 print(f"  {dom}: HTTP {r.status_code} for {url}", file=sys.stderr)
                 return 0, None
-            root = ET.fromstring(r.content)
+            try:
+                root = ET.fromstring(r.content)
+            except ET.ParseError:       # e.g. blogTO: namespace prefixes used without a declaration
+                txt = re.sub(r"<(/?)[A-Za-z]+:", r"<\1", r.text)
+                root = ET.fromstring(re.sub(r"\s[A-Za-z]+:([A-Za-z]+=)", r" \1", txt).encode())
             for it in root.iter("item"):
                 title = (it.findtext("title") or "").strip()
                 desc = re.sub(r"<[^>]+>", " ", it.findtext("description") or "")[:600]
@@ -93,7 +103,7 @@ def main():
     seen_p = BUZZ / "rss_seen.json"
     seen = json.loads(seen_p.read_text()) if seen_p.exists() and "--reset" not in sys.argv else {}
     for dom, text, link, dt in fetch_items():
-        if not FOOD_CONTEXT.search(text):
+        if not FOOD_CONTEXT.search(text) or (dom in NEEDS_TORONTO and "toronto" not in text.lower()):
             continue
         for tok in set(re.findall(r"\w+", text.lower())):
             for rid, p in index.get(tok, ()):

@@ -196,17 +196,20 @@ def load_cafeto():
 
 
 def load_licences():
-    d = pd.read_csv(RAW / "business_licences.csv", low_memory=False, encoding="latin-1")
-    d = d[d.Category.eq("EATING ESTABLISHMENT") & d["Cancel Date"].isna()]
+    d = pd.read_csv(RAW / "business_licences.csv", low_memory=False, encoding="latin-1", dtype=str)
+    d = d[d.Category.isin(["EATING ESTABLISHMENT", "SIDEWALK CAFE"]) & d["Cancel Date"].isna()]
     out = defaultdict(list)
-    for r in d.itertuples(index=False):
-        num, street = split_address(r[7])
+    for cat, name, issued, addr, cond in zip(d.Category, d["Operating Name"], d.Issued.fillna(""),
+                                             d["Licence Address Line 1"], d.Conditions.fillna("")):
+        num, street = split_address(addr)
         if not num:
             continue
-        cond = str(r[9] or "")
-        out[(num, street)].append(dict(norm=norm_name(r[2]), conditions=cond,
-                                       patio="PATIO" in cond or "CAFE ON PUBLIC" in cond or "CAFE T" in cond,
-                                       seats_over_30="OVER 30" in cond, no_seating="NO SEATING" in cond))
+        cond = cond.upper()
+        out[(num, street)].append(dict(norm=norm_name(name), conditions=cond,
+                                       issued=issued[-4:] if issued[-4:].isdigit() else "",
+                                       patio=cat == "SIDEWALK CAFE" or "PATIO ON PRIVATE" in cond
+                                       or "CAFE ON PUBLIC" in cond,
+                                       seats_over_30="CAPACITY OVER 30" in cond, no_seating="NO SEATING" in cond))
     return out
 
 
@@ -296,6 +299,11 @@ def critic_entry(rows):
             e["toronto_life"], e["toronto_life_year"] = True, yr
         elif L == "opentable":
             e["opentable_top100"], e["opentable_year"] = True, yr
+        elif L in ("c50bars", "na50bars", "acbn", "michelin_award"):
+            rank = int(r["rank"]) if (r.get("rank") or "").strip() else None
+            e.setdefault("extra", []).append((L, r.get("distinction") or "", rank, yr))
+            if r.get("new_entry") == "yes" and yr >= S.CFG["current_year"] and L in ("acbn", "na50bars"):
+                e["extra_new"] = True
     e["critic_links"] = sorted({(r["list"], r["source_url"]) for r in rows})
     return e
 
@@ -426,7 +434,9 @@ def main():
     enrich.bikeshare(ents)
     enrich.wikipedia(ents)
     ds_since = enrich.dinesafe_since()
-    soon = enrich.opening_soon(ents, TODAY)
+    soon = enrich.opening_soon(ents, TODAY) + enrich.agco_applications(ents)
+    enrich.agco_liquor(ents)
+    enrich.agco_makers(ents)
 
     # ---- 6. patios: CaféTO + business licences
     caf = load_cafeto()
@@ -441,11 +451,13 @@ def main():
     lic = load_licences()
     n_lic = 0
     for e in ents:
-        for L in lic.get((e.get("housenum"), e.get("street")), []):
-            if name_sim(L["norm"], e["norm"]) >= 70 or len(lic[(e["housenum"], e["street"])]) == 1:
-                e["licence"] = L
-                n_lic += 1
-                break
+        cands = lic.get((e.get("housenum"), e.get("street")), [])
+        hits = [L for L in cands if name_sim(L["norm"], e["norm"]) >= 70] or (cands if len(cands) == 1 else [])
+        if hits:   # an eating-establishment licence and a sidewalk-café licence can share one address
+            e["licence"] = dict(hits[0], patio=any(L["patio"] for L in hits),
+                                seats_over_30=any(L["seats_over_30"] for L in hits),
+                                issued=min((L["issued"] for L in hits if L["issued"]), default=""))
+            n_lic += 1
     log("business licences linked:", n_lic)
 
     # ---- 7. critics
@@ -496,7 +508,8 @@ def main():
         rs = rss.get(e["rid"]) or {}
         news_30 = (g.get("n30") or 0) + (rs.get("n30") or 0) if (g or rs) else None
         news_90 = (g.get("n90") or 0) + (rs.get("n90") or 0) if (g or rs) else None
-        new_critic = bool(cr.get("michelin_new") or cr.get("na50_new") or cr.get("c100_new_rank"))
+        new_critic = bool(cr.get("michelin_new") or cr.get("na50_new") or cr.get("c100_new_rank")
+                          or cr.get("extra_new"))
         bz = S.buzz_score(news_30d=news_30, news_base=news_90, base_months=3,
                           first_seen=first_seen if is_new else None, new_critic=new_critic,
                           trends_z=wk.get("tz"), today=TODAY)
@@ -529,6 +542,9 @@ def main():
             news_30d=news_30, news_90d=news_90, news_links=(g.get("links", []) + rs.get("links", []))[:6],
             trends_idx=wk.get("tz"), since_year=since_year, est_type=est_type,
             bike_station=e.get("bike_station"), bike_min=e.get("bike_min"),
+            extra_critics=[dict(l=L, d=d_, k=k, y=y) for L, d_, k, y in cr.get("extra", [])],
+            liquor=(e.get("liquor") or {}).get("kind"), byow=bool((e.get("liquor") or {}).get("byow")),
+            maker=e.get("maker"), licensed_since=lic.get("issued") or None,
             wiki_url=wk.get("url"), wiki_qid=wk.get("qid"), wiki_since=wk.get("since"), wiki_pv30=wk.get("pv30"),
             K=None if K is None else round(K, 1), B=None if B is None else round(B, 1),
             buzz_parts=bz["parts"] if bz and B is not None else None,
@@ -542,6 +558,11 @@ def main():
                                  opening_hours=t.get("opening_hours"), outdoor_seating=t.get("outdoor_seating"),
                                  wheelchair=t.get("wheelchair"), takeaway=t.get("takeaway"),
                                  delivery=t.get("delivery"), reservation=t.get("reservation"),
+                                 wifi=("yes" if t.get("internet_access") in ("wlan", "yes", "wifi") else
+                                       "no" if t.get("internet_access") == "no" else None),
+                                 drive_through=t.get("drive_through"),
+                                 brewery="yes" if t.get("microbrewery") == "yes" or t.get("brewery") or
+                                 t.get("craft") in ("brewery", "distillery", "winery") else None,
                                  dog=t.get("dog"), kids=t.get("kids_area") or t.get("changing_table"),
                                  alcohol=osm_alcohol(t),
                                  diet=";".join(f"{k[5:]}={v}" for k, v in t.items() if k.startswith("diet:"))))
@@ -674,6 +695,9 @@ def write_web(rows, osm_by, hist_rows, critics, sheet, ds_window, soon=()):
                    pa=r["patio_kind"] if r["patio"] else None, g30=r["seats_over_30"] or None,
                    hrs=o.get("opening_hours"), wc=o.get("wheelchair"), res=o.get("reservation"),
                    dog=o.get("dog"), kid=o.get("kids"), alc=o.get("alcohol"), tk=o.get("takeaway"),
+                   dl=o.get("delivery"), wf=o.get("wifi"), dt=o.get("drive_through"),
+                   lq=r["liquor"], byo=r["byow"] or None, mk=r["maker"] or ("Brewpub (OSM)" if o.get("brewery") else None),
+                   xc=[[x["l"], x["d"], x["k"], x["y"]] for x in r["extra_critics"]] or None, lsy=r["licensed_since"],
                    ds=r["dinesafe_est_id"], fi=r["first_inspection_date"], li=r["last_inspection_date"],
                    ls=r["last_status"], x12=r["closed_12m"] or None, c6=r["conditional_6m"] or None,
                    nw=r["is_new"] or None, fs=r["first_seen"],
@@ -694,7 +718,9 @@ def write_web(rows, osm_by, hist_rows, critics, sheet, ds_window, soon=()):
     meta = dict(built=TODAY.isoformat(), count=len(out), dinesafe_window_start=ds_window.isoformat(),
                 critic_rows=len(critics), critic_status=dict(Counter(s["status"] for s in sheet)),
                 sources={k: v for k, v in Counter(s for r in rows for s in r["sources"]).items()},
-                overture_release=overture_release(), opening_soon=len(soon))
+                overture_release=overture_release(), opening_soon=len(soon),
+                liquor_licensed=sum(1 for r in rows if r["liquor"]), byow=sum(1 for r in rows if r["byow"]),
+                makers=sum(1 for r in rows if r["maker"]))
     (WEB / "opening_soon.json").write_text(
         "[\n" + ",\n".join(json.dumps(x, separators=(",", ":"), ensure_ascii=False) for x in soon) + "\n]\n")
     (WEB / "meta.json").write_text(json.dumps(meta, indent=1))

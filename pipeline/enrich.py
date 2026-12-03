@@ -4,7 +4,10 @@
   bikeshare()        nearest Bike Share Toronto dock
   wikipedia()        Wikidata/Wikipedia link, founding year, page views, trends z-score
   opening_soon()     building permits turning a non-restaurant space into a restaurant (geocoded)
+  agco_*()           AGCO open data: liquor sales licences (+ BYOW endorsement), manufacturers
+                     (brewery / winery / distillery), liquor applications in public notice
 """
+import functools
 import json
 import math
 import re
@@ -121,6 +124,7 @@ RESTO_USE = re.compile(r"restaurant|eating|take.?out|cafe|café|bakery|bar\b|bre
 NAME_IN_DESC = re.compile(r"[\"“]([^\"”]{3,40})[\"”]")
 
 
+@functools.lru_cache(maxsize=1)
 def address_index():
     d = pd.read_csv(RAW / "address_points.csv", usecols=["ADDRESS_NUMBER", "LINEAR_NAME_FULL", "geometry"],
                     low_memory=False)
@@ -177,4 +181,113 @@ def opening_soon(ents, today=None):
                         st=str(r.STATUS).strip(), use=str(r.PROPOSED_USE)[:60], n=m.group(1).strip() if m else None,
                         desc=re.sub(r"\s+", " ", str(r.DESCRIPTION or ""))[:220], pn=str(r.PERMIT_NUM)))
     log("opening soon (permits):", len(out))
+    return out
+
+
+# ------------------------------------------------------------------------------ AGCO (Ontario open data)
+TORONTO_CITIES = {"TORONTO", "SCARBOROUGH", "ETOBICOKE", "NORTH YORK", "EAST YORK", "YORK"}
+
+
+def _agco(name):
+    p = RAW / "agco" / f"{name}.csv"
+    if not p.exists():
+        return None
+    for enc in ("utf-8-sig", "latin-1"):
+        try:
+            return pd.read_csv(p, encoding=enc, low_memory=False, dtype=str)
+        except UnicodeDecodeError:
+            continue
+
+
+def agco_address(a):
+    """'UNIT 3 - 120 QUEEN ST W' / '100-20 VICTORIA ST' / '1500 BIRCHMOUNT RD UNIT 2A' -> (num, street)."""
+    a = str(a or "").upper().split(",")[0]
+    a = re.sub(r"^\s*(?:UNIT|SUITE|STE|#)\s*\S+\s*[-,]\s*", "", a)
+    a = re.sub(r"^\s*\w+\s*-\s*(\d+)", r"\1", a)
+    return split_address(a)
+
+
+def _by_address(ents):
+    by = {}
+    for e in ents:
+        if e.get("housenum") and e.get("street"):
+            by.setdefault((e["housenum"], e["street"]), []).append(e)
+    return by
+
+
+def _pick(cands, *names):
+    """Entity at the address whose name matches the licence, or the only one there."""
+    best = max(((max(name_sim(norm_name(n), e["norm"]) for n in names if isinstance(n, str)), e) for e in cands),
+               key=lambda t: t[0], default=(0, None))
+    if best[0] >= 70:
+        return best[1]
+    return cands[0] if len(cands) == 1 else None
+
+
+def agco_liquor(ents):
+    d = _agco("OpenDataLiquorSalesLicences_En")
+    if d is None:
+        return 0
+    d = d[d.City.str.strip().str.upper().isin(TORONTO_CITIES)
+          & d["Licence Status"].isin(["Active", "Deemed to Continue"])]
+    by, n = _by_address(ents), 0
+    for r in d.itertuples(index=False):
+        e = _pick(by.get(agco_address(r[4]), []), r[3], r[2])
+        if e is None:
+            continue
+        end = str(r[8] or "")
+        e["liquor"] = dict(kind="tied house" if "Tied House" in str(r[1]) else "licensed",
+                           byow="Bring-Your-Own Wine" in end)
+        n += 1
+    log("AGCO liquor licences linked:", n, "of", len(d), "in Toronto")
+    return n
+
+
+def agco_makers(ents):
+    d = _agco("OpenDataManufacturersLicences_En")
+    if d is None:
+        return 0
+    d = d[d.City.str.strip().str.upper().isin(TORONTO_CITIES) & d["Licence Status"].isin(["Active", "Deemed to Continue"])
+          & d["Licence Type"].str.contains("Manufacturer's Licence|By-the-Glass|Retail Store Endorsement", na=False)]
+    by, n = _by_address(ents), 0
+    for r in d.itertuples(index=False):
+        e = _pick(by.get(agco_address(r[4]), []), r[3], r[2])
+        if e is None or e.get("maker"):
+            continue
+        e["maker"] = next(k for k in ("Brewery", "Winery", "Distillery") if k in r[1])
+        n += 1
+    log("AGCO manufacturers linked:", n, "of", len(d), "licences in Toronto")
+    return n
+
+
+NOT_FOOD = re.compile(r"speed|kart|pool academy|pickle|dance|golf|bowl|cinema|theat|arena|gym|fitness|climb|"
+                      r"\baxe\b|escape|\bspa\b|salon|gallery|museum|church|school|college|universit|"
+                      r"stadium|festival|events? inc", re.I)
+
+
+def agco_applications(ents):
+    """New liquor sales licence applications in public notice: an early sign of an opening."""
+    d = _agco("LiquorApplicationsUndergoingPublicNotice")
+    if d is None or not (RAW / "address_points.csv").exists():
+        return []
+    d = d[d.city.str.strip().str.upper().isin(TORONTO_CITIES) & d.application_type_en.str.startswith("New")]
+    addr, by, out = address_index(), _by_address(ents), []
+    for r in d.itertuples(index=False):
+        if NOT_FOOD.search(str(r.premises_name)):
+            continue
+        key = agco_address(r.address)
+        if key not in addr:
+            continue
+        lat, lon = addr[key]
+        here = [e for e in by.get(key, []) if name_sim(norm_name(r.premises_name), e["norm"]) >= 80]
+        try:
+            dl = pd.to_datetime(r.deadline_objections_submissions, format="%d-%b-%y").date().isoformat()
+        except (ValueError, TypeError):
+            dl = None
+        out.append(dict(a=str(r.address).split(",")[0].title(), la=round(lat, 6), lo=round(lon, 6), d=dl,
+                        st="Liquor licence: new application (public notice)", use=str(r.areas),
+                        n=str(r.premises_name).strip(), src="agco", pn=str(r.file_number),
+                        desc=("Already in the dashboard at this address. " if here else "")
+                        + f"{r.licence_type_en}, {str(r.areas).lower()}; objections due {dl or '?'}."))
+    log("AGCO applications in Toronto (opening soon):", len(out))
     return out
