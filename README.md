@@ -1,5 +1,7 @@
 # Where Should I Eat? — Toronto
 
+**Live dashboard: https://abedinio.github.io/where-to-eat-toronto/**
+
 A dashboard of 18,512 Toronto restaurants, cafés and bars, built from open data. Each place gets one score
 made of three parts: **crowd** (live ratings), **critics** (award lists) and **buzz** (news and new openings).
 The method is explained on the dashboard's About page and in [config/score.yaml](config/score.yaml).
