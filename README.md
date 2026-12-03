@@ -1,0 +1,78 @@
+# Where Should I Eat? — Toronto
+
+A dashboard of 18,512 Toronto restaurants, cafés and bars, built from open data. Each place gets one score
+made of three parts: **crowd** (live ratings), **critics** (award lists) and **buzz** (news and new openings).
+The method is explained on the dashboard's About page and in [config/score.yaml](config/score.yaml).
+
+* **Phase 1 is complete.** It uses open data and critic lists only, and needs no paid APIs.
+* **Phase 2 is wired up and tested** with mocked responses. Add API keys to turn on live crowd ratings.
+
+## Run it
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m playwright install chromium      # only needed for the UI tests
+bash pipeline/run_all.sh                             # fetch, build, test (~5 min)
+.venv/bin/python serve.py                            # http://localhost:8000
+```
+
+To turn on live ratings (Phase 2):
+
+```bash
+export GOOGLE_MAPS_API_KEY=...       # Places API (New) enabled
+.venv/bin/python pipeline/ids_google.py 500          # optional: pre-match place IDs (free IDs-only SKU)
+.venv/bin/python serve.py
+```
+
+Yelp and Tripadvisor are switched off in [config/providers.yaml](config/providers.yaml). To use them, set
+`enabled: true` and export `YELP_API_KEY` or `TRIPADVISOR_API_KEY`. The budget guard keeps Google inside its
+1,000 free calls a month unless you raise `budget_usd`.
+
+## What's in the data (build of 2026-12-03)
+
+| Source | Use | Rows |
+|---|---|---|
+| Overture Maps Places, release 2026-11-18.0 (includes Foursquare-sourced records) | base list, categories, brand | 14,239 places linked |
+| OpenStreetMap (Overpass) | cuisine, diet, hours, wheelchair, outdoor seating, reservations | 8,831 linked; hours for 2,105 places |
+| City of Toronto DineSafe (since 2023-11-10) | inspection history, ⚠/⛔ badges, new-opening detection | 10,565 linked |
+| City of Toronto CaféTO + business licences (*extra dataset*) | patios, 30+ seats ("groups") | 1,414 patios |
+| City neighbourhoods (158), wards (25), TTC GTFS | filters, walk time to the nearest subway or LRT station | — |
+| Critic lists (hand-entered, with source links) | critic score | 145 rows: 126 linked, 2 linked to several branches, 12 outside the City, 5 not found |
+| Toronto food-media RSS (Streets of Toronto, Toronto Life, NOW, CP24, Daily Hive) | news buzz | 33 places mentioned in the last ~100 days |
+
+## Gaps and substitutions
+
+* **Michelin 2026 "Recommended":** only the 11 new entries are included. No public source I was allowed to use
+  lists the 54 returning ones, and the spec forbids scraping the Michelin site. All stars and Bib Gourmands are
+  complete.
+* **La Liste:** only the 2025 edition's Toronto entries could be found. They are stored as year 2025, so the
+  15%-a-year decay discounts them.
+* **GDELT** refused every request from this network (HTTP 429). Instead, buzz comes from paged RSS backfills of
+  five Toronto food outlets. `buzz_gdelt.py` stays in the pipeline and merges automatically once it works.
+* **Foursquare OS Places** is gated on Hugging Face, so it isn't downloaded separately. Overture already carries
+  Foursquare-sourced records (3,950 in the Toronto box).
+* **Missing from open data:** N.L. Ginzburg, Yan Dining Room, Belle Isle and Pasta Privato are critic-listed
+  but in no open dataset yet. Add them with an `add_place` row in [data/overrides.csv](data/overrides.csv).
+* **Prices** are estimates (from venue type and critic level) until live Google `priceLevel` is available.
+* **Trending:** no place currently reaches Buzz ≥ 90. That needs several news mentions concentrated in the last
+  30 days. New openings alone reach about 84.
+* **Entity-resolution precision and recall test:** run `pipeline/er/label_sample.py` (already done:
+  `data/er_labels.csv`), then fill the `label` column with `same` or `different` for at least 200 rows. The test
+  then runs automatically. Until then, synthetic pairs cover the rules: renames, branches, food courts and short
+  names.
+
+## Layout
+
+```
+pipeline/  fetch_*.py, critics/, er/, taxonomy/, buzz_*.py, build_master.py, score.py, ids_google.py
+api/       live.py: Google, Yelp and Tripadvisor on demand; IDs-only storage; budget guard
+serve.py   static dashboard + /api/status + /api/live
+web/       index.html, js/app.js (UI), js/score.js (mirror of score.py), js/hours.js (OSM hours)
+config/    score.yaml (all score parameters), providers.yaml
+data/      critics/*.csv, overrides.csv, critic_links.csv (review sheet), restaurants.parquet, …
+docs/      TERMS_CHECKLIST.md
+tests/     score, ER, terms/budget/critics/DineSafe, Playwright UI (43 pass, 1 waits for labels)
+```
+
+Data © City of Toronto (Open Government Licence – Toronto) · © OpenStreetMap contributors (ODbL) · Overture
+Maps Foundation. This project is not affiliated with Google, Yelp, Tripadvisor, OpenTable or Michelin.

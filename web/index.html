@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Should I Eat? Toronto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Sofia+Sans+Condensed:wght@700;800&display=swap">
+<link rel="stylesheet" href="css/maplibre-gl.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Where should I eat?</h1>
+    <p class="sub" id="sub">Toronto · loading open data…</p>
+  </div>
+  <form class="search" id="searchForm" role="search">
+    <label for="q" class="sr">Search by name, cuisine or neighbourhood</label>
+    <input id="q" type="search" placeholder="Name, cuisine or neighbourhood" autocomplete="off">
+  </form>
+  <div class="actions">
+    <button type="button" id="nearMe" class="btn">Near me</button>
+    <button type="button" id="filtersBtn" class="btn" aria-expanded="false" aria-controls="drawer">Filters <span id="fcount" class="pill" hidden></span></button>
+    <button type="button" id="decide" class="btn primary">Decide for me</button>
+  </div>
+  <nav class="presets" aria-label="Presets">
+    <button type="button" data-preset="tonight">Tonight</button>
+    <button type="button" data-preset="lunch">Lunch</button>
+    <button type="button" data-preset="brunch">Brunch</button>
+    <button type="button" data-preset="late">Late night</button>
+    <button type="button" data-preset="critics">Critics' picks</button>
+    <button type="button" data-preset="new">New openings</button>
+    <button type="button" data-preset="patio">Patios</button>
+    <button type="button" data-preset="reset" class="ghost">Reset</button>
+  </nav>
+</header>
+
+<div class="tabs" role="tablist" aria-label="View">
+  <button role="tab" id="tabList" aria-selected="true" aria-controls="listPane">List</button>
+  <button role="tab" id="tabMap" aria-selected="false" aria-controls="mapPane">Map</button>
+</div>
+
+<main class="layout">
+  <aside id="drawer" class="drawer" aria-label="Filters" hidden>
+    <div class="drawer-head"><h2>Filters</h2><button type="button" class="x" id="closeDrawer" aria-label="Close filters">×</button></div>
+    <div id="filterBody"></div>
+  </aside>
+
+  <section id="listPane" class="list-pane" aria-label="Results">
+    <div class="list-head">
+      <p id="count" aria-live="polite">—</p>
+      <label class="sort">Sort
+        <select id="sort">
+          <option value="score">Best score</option>
+          <option value="critic">Critics</option>
+          <option value="buzz">Buzz</option>
+          <option value="new">Newest</option>
+          <option value="distance">Distance</option>
+          <option value="gap">Critics vs crowd</option>
+          <option value="value">Best value</option>
+          <option value="name">Name</option>
+        </select>
+      </label>
+    </div>
+    <div id="liveBar" class="live-bar" hidden></div>
+    <ol id="list" class="cards"></ol>
+    <button type="button" id="more" class="btn wide" hidden>Show more</button>
+  </section>
+
+  <section id="mapPane" class="map-pane" aria-label="Map">
+    <div id="map" role="application" aria-label="Map of matching restaurants. Use the list for keyboard access."></div>
+    <div class="legend" id="legend"></div>
+    <label class="basemap"><input type="checkbox" id="basemap"> Street basemap</label>
+  </section>
+</main>
+
+<div id="compareTray" class="tray" hidden>
+  <span id="compareNames"></span>
+  <button type="button" id="compareGo" class="btn primary">Compare</button>
+  <button type="button" id="compareClear" class="btn ghost">Clear</button>
+</div>
+
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-card">
+    <button type="button" class="x" id="closeSheet" aria-label="Close">×</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<footer class="foot">
+  <span id="attrib">Data: City of Toronto (OGL–Toronto) · © OpenStreetMap contributors (ODbL) · Overture Maps Foundation · critic lists as cited</span>
+  <a href="#about" id="aboutLink">About, method &amp; sources</a>
+</footer>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="js/score.js"></script>
+<script src="js/hours.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+kind,value1,value2,value3,note
+critic_link,Alo,Alo,163 Spadina,Alo is at 163 Spadina Ave (3rd floor); other "Alo" records are different businesses
+critic_link,Don Alfonso 1890,Don Alfonso,1 Harbour Square,Moved to the Westin Harbour Castle; older 19 Toronto St / Casa Loma records
+critic_link,Campechano,Campechano Adelaide,504 Adelaide,Original taqueria; Campechano Mariscos is a sibling
+critic_link,Cherry Street Bar-B-Que,Cherry Street Bar-B-Que,275 Cherry,Original location
+critic_link,Indian Street Food Company,Indian Street Food Co.,1701 Bayview,
+critic_link,Bar ARDO,Bar Ardo,169 King,Bar Ardo is the newer bar next to Ardo
+critic_link,Hawker,Hawker,291 Augusta,Kensington Market restaurant (not the former Hawker Bar on Ossington)
+critic_link,Sorrel,Sorrel,1158 Yonge,Rosedale location named in the OpenTable article
+critic_link,Lee,Lee,Richmond,Susur Lee's Lee (King/Bathurst)
+critic_link,Takja,Takja BBQ House,962 College,
+critic_link,Enigma,Enigma Yorkville,23 St Thomas,
+critic_link,MSSM,MSSM Ossington,,Foodism listed both locations
+critic_link,MSSM,MSSM Yorkville,,Foodism listed both locations
+critic_link,The Lunch Lady,The Lunch Lady of Saigon,93 Ossington,OpenTable lists "The Lunch Lady"
+merge,enigma,23 st thomas,,Same restaurant listed as "Enigma Fine Dining" and "Enigma Yorkville"
+# add_place,<name>,"<lat>,<lon>",<street address>,<cuisine keyword> — for places missing from all open data (e.g. N.L. Ginzburg, Yan Dining Room, Belle Isle, Pasta Privato)

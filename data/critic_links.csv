@@ -1,0 +1,146 @@
+list,name,distinction,rank,score,year,city,new_entry,source_url,status,rids,matched_names
+c100,Quetzal,,4,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,4100e986d3,Quetzal @ 419 College St
+c100,Edulis,,5,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,e039575310,Edulis Restaurant @ 169 Niagara St
+c100,Alo,,7,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,f32550c2a0,Alo @ 163 Spadina Ave.
+c100,20 Victoria,,10,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,80ffe6ca22,Restaurant 20 Victoria @ 20 Victoria St
+c100,Linny's,,14,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,a03a02defa,Linny’s @ 176 Ossington Ave
+c100,Dreyfus,,19,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,3e24805a6b,Dreyfus @ 96 Harbord St
+c100,aKin,,27,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,479c27346b,aKin @ 51 Colborne St
+c100,Mhel,,30,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,4093898324,Mhel @ 276 Havelock St
+c100,Casa Paco,,32,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,fa14f6a168,Casa Paco @ 50c Clinton St
+c100,N.L. Ginzburg,,35,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,unlinked,,
+c100,Sammarco,,37,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,4de57361ff,SAMMARCO @ 4 Front St E
+c100,DaNico,,38,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,f721c62098,DaNico @ 440 College St
+c100,Prime Seafood Palace,,41,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,fd7ad52976,Prime Seafood Palace @ 944 Queen St W
+c100,Takja BBQ,,46,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,94aa34e9bf,Takja BBQ House @ 962 College St
+c100,Sushi Masaki Saito,,52,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,2e7d5902d9,Sushi Masaki Saito @ 88 Avenue Rd
+c100,Actinolite,,55,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,46dd447ef2,Actinolite Restaurant @ 971 Ossington Ave
+c100,Sushi Yugen,,62,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,212d4e0138,Sushi Yugen @ 150 York St
+c100,Enigma,,82,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,606eccf27a,Enigma Fine Dining @ 23 St Thomas St.
+c100,Don Alfonso 1890,,85,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,4d26272c78,Don Alfonso @ 1 Harbour Square 38th Floor
+c100,Bar Eugenie,,86,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,d7490f07ea,Bar Eugenie @ 89 Harbord St
+c100,Giulietta,,89,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,aa30156f2e,Giulietta @ 972 College St
+c100,DaiLo,,92,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,3fc6c8a3c2,DaiLo @ 503 College St
+c100,Sunnys Chinese,,94,,2026,Toronto,,https://canadas100best.com/best-restaurants/2026/?city=Toronto,linked,5d9dcfba99,Sunnys Chinese @ 60 Kensington Ave Units 6-14
+c100_new,N.L. Ginzburg,,6,,2026,Toronto,yes,https://canadas100best.com/best-new-restaurants/,unlinked,,
+c100_new,Sammarco,,7,,2026,Toronto,yes,https://canadas100best.com/best-new-restaurants/,linked,4de57361ff,SAMMARCO @ 4 Front St E
+foodism,DaNico,,1,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,f721c62098,DaNico @ 440 College St
+foodism,Sushi Yugen,,2,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,212d4e0138,Sushi Yugen @ 150 York St
+foodism,Alo,,3,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,f32550c2a0,Alo @ 163 Spadina Ave.
+foodism,Don Alfonso 1890,,4,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,4d26272c78,Don Alfonso @ 1 Harbour Square 38th Floor
+foodism,Sushi Kiwami,,5,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,30f4520027,Sushi Kiwami @ 599 Yonge St
+foodism,Akin,,6,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,479c27346b,aKin @ 51 Colborne St
+foodism,Radici Project,,7,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,2e0444b597,Radici Project @ 588 College St
+foodism,Yan Dining Room,,8,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,unlinked,,
+foodism,Arbequina,,9,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,053880b038,Arbequina Restaurant @ 325 Roncesvalles Ave
+foodism,Henry's Restaurant,,10,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,5b6a7699f5,Henry's Restaurant @ 922 Queen St W
+foodism,Bar Prima,,11,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,d18012e2b8,Bar Prima @ 1136 Queen St W
+foodism,The Chase,,12,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,a9a01e3546,The Chase @ 10 Temperance St
+foodism,Lyla,,13,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,aaad8811f3,Lyla Toronto @ 60 Sudbury St
+foodism,Morrellina's,,14,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,ambiguous,090112331d;40e1ba8088,Morellina's @ 146 Christie St;Morellina’s @ 633 College Street
+foodism,Louf,,15,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,0a21822c1c,Louf @ 501 Davenport Rd
+foodism,Belle Isle,,16,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,unlinked,,
+foodism,Bernhardt's,,17,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,888504d5b2,Taverne Bernhardts @ 202 Dovercourt Rd
+foodism,The Lunch Lady of Saigon,,18,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,937699a725,The Lunch Lady of Saigon @ 93 Ossington Ave
+foodism,Hawker,,19,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,619ccdb683,Hawker @ 291 Augusta Ave
+foodism,The Berczy Tavern,,20,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,997588410e,The Berczy Tavern @ 69 Front Street East
+foodism,Ricky + Olivia,,21,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,82a383aaf8,Restaurant Ricky + Olivia @ 996 Queen St E
+foodism,Stefano's Diner,,22,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,linked,3b3fd00887,Stefano's Sandwiches @ 1265 Dundas St W
+foodism,MSSM,,23,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/03/26/these-23-restaurants-are-the-best-in-toronto-already-this-year-according-to-a-food-magazine/,ambiguous,19d0e8e484;d6bd0b0ef3,MSSM Yorkville @ 154 Cumberland St 2nd floor;MSSM Ossington @ 1221 Dundas St W
+la_liste,Alo,,,95,2025,Toronto,,https://streetsoftoronto.com/food/restaurants/7-toronto-restaurants-just-made-this-prestigious-list-of-top-1000-in-the-world/,linked,f32550c2a0,Alo @ 163 Spadina Ave.
+la_liste,Edulis,,,94,2025,Toronto,,https://streetsoftoronto.com/food/restaurants/7-toronto-restaurants-just-made-this-prestigious-list-of-top-1000-in-the-world/,linked,e039575310,Edulis Restaurant @ 169 Niagara St
+la_liste,20 Victoria,,,81.5,2025,Toronto,,https://streetsoftoronto.com/food/restaurants/7-toronto-restaurants-just-made-this-prestigious-list-of-top-1000-in-the-world/,linked,80ffe6ca22,Restaurant 20 Victoria @ 20 Victoria St
+la_liste,Don Alfonso 1890,,,78.5,2025,Toronto,,https://streetsoftoronto.com/food/restaurants/7-toronto-restaurants-just-made-this-prestigious-list-of-top-1000-in-the-world/,linked,4d26272c78,Don Alfonso @ 1 Harbour Square 38th Floor
+la_liste,Sushi Masaki Saito,,,76,2025,Toronto,,https://streetsoftoronto.com/food/restaurants/7-toronto-restaurants-just-made-this-prestigious-list-of-top-1000-in-the-world/,linked,2e7d5902d9,Sushi Masaki Saito @ 88 Avenue Rd
+la_liste,Osteria Giulia,,,76,2025,Toronto,,https://streetsoftoronto.com/food/restaurants/7-toronto-restaurants-just-made-this-prestigious-list-of-top-1000-in-the-world/,linked,c02a199fde,Osteria Giulia @ 134 Avenue Rd
+la_liste,Quetzal,,,76,2025,Toronto,,https://streetsoftoronto.com/food/restaurants/7-toronto-restaurants-just-made-this-prestigious-list-of-top-1000-in-the-world/,linked,4100e986d3,Quetzal @ 419 College St
+michelin,Restaurant Pearl Morissette,2star,,,2026,Lincoln,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,outside_city,,
+michelin,aKin,1star,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,479c27346b,aKin @ 51 Colborne St
+michelin,Alo,1star,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,f32550c2a0,Alo @ 163 Spadina Ave.
+michelin,DaNico,1star,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,f721c62098,DaNico @ 440 College St
+michelin,Don Alfonso 1890,1star,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,4d26272c78,Don Alfonso @ 1 Harbour Square 38th Floor
+michelin,Edulis,1star,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,e039575310,Edulis Restaurant @ 169 Niagara St
+michelin,Enigma Yorkville,1star,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,606eccf27a,Enigma Fine Dining @ 23 St Thomas St.
+michelin,Kaiseki Yu-zen Hashimoto,1star,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,49ef47b659,Kaiseki Yu-zen Hashimoto @ 6 Garamond Ct
+michelin,Kappo Sato,1star,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,b288cd1fb1,Kappo Sato @ 575 Mt Pleasant Rd
+michelin,Osteria Giulia,1star,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,c02a199fde,Osteria Giulia @ 134 Avenue Rd
+michelin,Quetzal,1star,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,4100e986d3,Quetzal @ 419 College St
+michelin,Restaurant 20 Victoria,1star,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,80ffe6ca22,Restaurant 20 Victoria @ 20 Victoria St
+michelin,Shoushin,1star,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,0142e3de97,Shoushin @ 3328 Yonge St
+michelin,Sushi Masaki Saito,1star,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,2e7d5902d9,Sushi Masaki Saito @ 88 Avenue Rd
+michelin,The Pine,1star,,,2026,Creemore,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,outside_city,,
+michelin,Alma,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,36cfc422c0,Alma @ 1194 Bloor St W
+michelin,Bar Raval,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,1cff0ee066,Bar Raval @ 505 College St
+michelin,BB's,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,69981248ef,Bb’s @ 5 BROCK AVE None M6K 2K6
+michelin,Campechano,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,a4cbe06eed,Campechano Adelaide @ 504 Adelaide St W
+michelin,Cherry Street Bar-B-Que,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,b7eada6833,Cherry Street Bar-B-Que @ 275 Cherry St
+michelin,Chica's Chicken,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,69e1ddb525,Chica's Chicken @ 2853 Dundas St W
+michelin,Conejo Negro,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,ac09d686e3,Conejo Negro @ 838 College St
+michelin,Enoteca Sociale,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,ceef29f244,Enoteca Sociale @ 1288 Dundas St W
+michelin,Favorites Thai,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,c5c2a725eb,Favorites Thai @ 141 Ossington Ave
+michelin,Grey Gardens,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,2444c8566c,Grey Gardens @ 199 Augusta Ave
+michelin,Indian Street Food Company,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,1a707763de,Indian Street Food Co. @ 1701 Bayview Ave
+michelin,Mhel,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,4093898324,Mhel @ 276 Havelock St
+michelin,Puerto Bravo,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,ad06de9d80,Puerto Bravo @ 1425 Gerrard St E
+michelin,R&D,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,11b08f54d5,R and D @ 241 Spadina Ave.
+michelin,Rasa,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,6ddbed0e31,Rasa @ 196 Robert St
+michelin,Ricky + Olivia,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,82a383aaf8,Restaurant Ricky + Olivia @ 996 Queen St E
+michelin,SumiLicious Smoked Meat & Deli,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,ab52e9ca77,SumiLicious Smoked Meat and Deli @ 5631 Steeles Ave E #5
+michelin,Sunnys Chinese,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,5d9dcfba99,Sunnys Chinese @ 60 Kensington Ave Units 6-14
+michelin,The Ace,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,f0fa4f22a9,The Ace @ 231A Roncesvalles Ave
+michelin,The Cottage Cheese,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,6e768f2bc0,The Cottage Cheese @ 64 Oxford St
+michelin,Tiflisi,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,df4210ca25,Restaurant Tiflisi @ 1970 Queen St E
+michelin,White Lily Diner,bib,,,2026,Toronto,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,394fb7d58c,White Lily Diner @ 678 Queen St E
+michelin,7 Enoteca,bib,,,2026,Oakville,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,outside_city,,
+michelin,Barrel Heart Brewing,bib,,,2026,Dundas,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,outside_city,,
+michelin,Guru Lukshmi,bib,,,2026,Mississauga,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,outside_city,,
+michelin,Sundays,bib,,,2026,Uxbridge,no,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,outside_city,,
+michelin,Antylia,bib,,,2026,Toronto,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,7e42de67cf,Antylia @ 1059 Bloor Street West
+michelin,Golden Horseshoe Barbecue,bib,,,2026,Toronto,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,2ae79ebaa3,Golden Horseshoe Barbecue @ 657 Dupont Street
+michelin,The Lunch Lady of Saigon,bib,,,2026,Toronto,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,937699a725,The Lunch Lady of Saigon @ 93 Ossington Ave
+michelin,Les Incompetents,bib,,,2026,St. Catharines,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,outside_city,,
+michelin,RPM Bakehouse,bib,,,2026,Jordan,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,outside_city,,
+michelin,156 ONEFIVESIX,recommended,,,2026,Toronto,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,f0d69efcd0,Onefivesix @ 1100 Queen St W
+michelin,Bar Allegro,recommended,,,2026,Toronto,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,9a11eff846,Bar Allegro @ 597 College St
+michelin,Bar ARDO,recommended,,,2026,Toronto,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,5883acf030,Bar Ardo @ 169 King St E
+michelin,Bar Eugenie,recommended,,,2026,Toronto,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,d7490f07ea,Bar Eugenie @ 89 Harbord St
+michelin,Liliana,recommended,,,2026,Toronto,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,b9799eea8e,Liliana @ 1198 Queen St W
+michelin,PUNCH,recommended,,,2026,Toronto,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,dcdf3446e1,PUNCH @ 30 Mercer St
+michelin,Takja,recommended,,,2026,Toronto,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,linked,94aa34e9bf,Takja BBQ House @ 962 College St
+michelin,LORE,recommended,,,2026,Collingwood,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,outside_city,,
+michelin,oddBird,recommended,,,2026,St. Catharines,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,outside_city,,
+michelin,Pho Ngoc Yen,recommended,,,2026,Mississauga,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,outside_city,,
+michelin,Revé,recommended,,,2026,Niagara-on-the-Lake,yes,https://tastet.ca/en/news/michelin-guide-toronto-2026-all-the-award-winners/,outside_city,,
+na50,Quetzal,,8,,2026,Toronto,no,https://www.theworlds50best.com/stories/News/north-americas-50-best-restaurants-2026-1-50-list.html,linked,4100e986d3,Quetzal @ 419 College St
+na50,Edulis,,25,,2026,Toronto,yes,https://www.theworlds50best.com/stories/News/north-americas-50-best-restaurants-2026-1-50-list.html,linked,e039575310,Edulis Restaurant @ 169 Niagara St
+na50,Mhel,,28,,2026,Toronto,no,https://www.theworlds50best.com/stories/News/north-americas-50-best-restaurants-2026-1-50-list.html,linked,4093898324,Mhel @ 276 Havelock St
+opentable,aKin,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,479c27346b,aKin @ 51 Colborne St
+opentable,Alo,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,f32550c2a0,Alo @ 163 Spadina Ave.
+opentable,Aloette,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,bf56e6c064,Aloette @ 163 Spadina Avenue
+opentable,Bar Isabel,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,a5867d3493,Bar Isabel @ 797 College St
+opentable,DaiLo,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,3fc6c8a3c2,DaiLo @ 503 College St
+opentable,DaNico,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,f721c62098,DaNico @ 440 College St
+opentable,Don Alfonso 1890,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,4d26272c78,Don Alfonso @ 1 Harbour Square 38th Floor
+opentable,Estiatorio Milos,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,53e7eed71d,estiatorio Milos Toronto @ 330 Bay St.
+opentable,Giulietta,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,aa30156f2e,Giulietta @ 972 College St
+opentable,Le Swan,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,953277b734,Le Swan @ 892 Queen St W
+opentable,Lee,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,bb2b386084,Lee @ 497 Richmond St W
+opentable,Liliana,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,b9799eea8e,Liliana @ 1198 Queen St W
+opentable,Linny's,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,a03a02defa,Linny’s @ 176 Ossington Ave
+opentable,Mamakas Taverna,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,206664c11f,Mamakas Taverna @ 80 Ossington Avenue
+opentable,Mineral,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,979edf162e,Mineral Restaurant @ 1027 Yonge St
+opentable,Pasta Privato,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,unlinked,,
+opentable,Prime Seafood Palace,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,fd7ad52976,Prime Seafood Palace @ 944 Queen St W
+opentable,Quetzal,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,4100e986d3,Quetzal @ 419 College St
+opentable,Richmond Station,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,7f1d8df6f7,Richmond Station @ 1 Richmond St W
+opentable,Scaramouche,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,3e1eb6529d,Scaramouche Restaurant @ 1 Benvenuto Pl
+opentable,Seahorse,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,662850748c,Seahorse @ 1226 Yonge St
+opentable,Shinji,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,bfaa261cd2,"Shinji @ 0100 Street Level, 333 Bay St."
+opentable,Sorrel,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,f5fc464fa3,Sorrel @ 1158 Yonge St
+opentable,Sunnys Chinese,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,5d9dcfba99,Sunnys Chinese @ 60 Kensington Ave Units 6-14
+opentable,Sushi Yugen,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,212d4e0138,Sushi Yugen @ 150 York St
+opentable,Takja BBQ House,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,94aa34e9bf,Takja BBQ House @ 962 College St
+opentable,The Chase,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,a9a01e3546,The Chase @ 10 Temperance St
+opentable,The French Kitchen,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,5a3803dcb5,THE FRENCH KITCHEN @ 3054 Dundas St W None M6P 1Z7
+opentable,The Lunch Lady,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,937699a725,The Lunch Lady of Saigon @ 93 Ossington Ave
+opentable,The Onda,,,,2026,Toronto,,https://www.ctvnews.ca/toronto/photos/2026/11/09/of-opentables-best-restaurants-in-canada-31-in-toronto-made-the-cut-heres-where/,linked,2c6c28bfcb,The Onda @ 750 St Clair Ave W

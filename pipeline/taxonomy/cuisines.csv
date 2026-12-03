@@ -1,0 +1,144 @@
+keyword,cuisine,priority
+sushi,Japanese – Sushi,1
+omakase,Japanese – Sushi,1
+ramen,Japanese – Ramen,1
+izakaya,Japanese – Izakaya,1
+kaiseki,Japanese,1
+japanese,Japanese,2
+dim_sum,Chinese – Dim Sum,1
+cantonese,Chinese – Cantonese,1
+hong_kong,Chinese – Cantonese,1
+szechuan,Chinese – Sichuan,1
+sichuan,Chinese – Sichuan,1
+hot_pot,Chinese – Hot Pot,1
+hotpot,Chinese – Hot Pot,1
+dumpling,Chinese – Dumplings,1
+taiwanese,Taiwanese,1
+chinese,Chinese,2
+korean_bbq,Korean BBQ,1
+korean,Korean,2
+vietnamese,Vietnamese,1
+pho,Vietnamese,1
+thai,Thai,1
+filipino,Filipino,1
+malaysian,Malaysian & Singaporean,1
+singaporean,Malaysian & Singaporean,1
+indonesian,Southeast Asian,1
+burmese,Southeast Asian,1
+south_indian,Indian – South,1
+dosa,Indian – South,1
+north_indian,Indian – North,1
+indian,Indian,2
+pakistani,Pakistani,1
+sri_lankan,Sri Lankan,1
+tamil,Sri Lankan,1
+nepalese,Nepalese & Tibetan,1
+tibetan,Nepalese & Tibetan,1
+himalayan,Nepalese & Tibetan,1
+afghan,Afghan,1
+persian,Persian,1
+iranian,Persian,1
+turkish,Turkish,1
+lebanese,Lebanese,1
+shawarma,Middle Eastern,1
+falafel,Middle Eastern,1
+kebab,Middle Eastern,1
+middle_eastern,Middle Eastern,2
+arab,Middle Eastern,2
+syrian,Middle Eastern,1
+israeli,Middle Eastern,1
+ethiopian,Ethiopian & Eritrean,1
+eritrean,Ethiopian & Eritrean,1
+african,African,2
+somali,African,1
+nigerian,African,1
+caribbean,Caribbean,1
+jamaican,Caribbean,1
+trinidadian,Caribbean,1
+haitian,Caribbean,1
+mexican,Mexican,1
+taco,Mexican,1
+tex-mex,Mexican,1
+peruvian,Latin American,1
+brazilian,Latin American,1
+colombian,Latin American,1
+salvadoran,Latin American,1
+venezuelan,Latin American,1
+latin_american,Latin American,2
+argentin,Latin American,1
+italian,Italian,1
+pasta,Italian,1
+pizza,Pizza,1
+french,French,1
+brasserie,French,1
+bistro,French,2
+creperie,French,1
+spanish,Spanish & Tapas,1
+tapas,Spanish & Tapas,1
+portuguese,Portuguese,1
+greek,Greek,1
+mediterranean,Mediterranean,2
+georgian,Georgian,1
+polish,Eastern European,1
+ukrainian,Eastern European,1
+russian,Eastern European,1
+hungarian,Eastern European,1
+german,European,1
+european,European,2
+british,European,1
+irish,European,1
+american,American,2
+southern,American,1
+cajun,American,1
+burger,Burgers,1
+hamburger,Burgers,1
+barbecue,BBQ & Smokehouse,1
+bbq,BBQ & Smokehouse,1
+smokehouse,BBQ & Smokehouse,1
+steak,Steakhouse,1
+seafood,Seafood,1
+fish,Seafood,1
+oyster,Seafood,1
+canadian,Canadian & Contemporary,1
+new_american,Canadian & Contemporary,1
+contemporary,Canadian & Contemporary,1
+modern,Canadian & Contemporary,2
+fusion,Fusion,1
+asian,Asian Fusion,2
+poke,Hawaiian & Poke,1
+hawaiian,Hawaiian & Poke,1
+breakfast,Breakfast & Brunch,1
+brunch,Breakfast & Brunch,1
+diner,Diner,1
+deli,Deli & Sandwiches,1
+sandwich,Deli & Sandwiches,1
+bagel,Bakery,1
+chicken,Chicken & Wings,1
+wings,Chicken & Wings,1
+vegan,Vegan & Vegetarian,1
+vegetarian,Vegan & Vegetarian,1
+kosher,Jewish & Kosher,1
+jewish,Jewish & Kosher,1
+bakery,Bakery,1
+patisserie,Bakery,1
+donut,Bakery,1
+doughnut,Bakery,1
+bubble_tea,Bubble Tea,1
+coffee,Coffee & Tea,1
+cafe,Coffee & Tea,2
+tea,Coffee & Tea,2
+dessert,Dessert & Ice Cream,1
+ice_cream,Dessert & Ice Cream,1
+gelato,Dessert & Ice Cream,1
+frozen_yogurt,Dessert & Ice Cream,1
+juice,Juice & Smoothies,1
+smoothie,Juice & Smoothies,1
+wine_bar,Wine & Cocktail Bar,1
+cocktail,Wine & Cocktail Bar,1
+lounge,Wine & Cocktail Bar,2
+pub,Pub & Bar,1
+gastropub,Pub & Bar,1
+brewery,Pub & Bar,1
+sports_bar,Pub & Bar,1
+bar,Pub & Bar,3
+fast_food,Fast Food,3

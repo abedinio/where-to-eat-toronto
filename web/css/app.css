@@ -1,0 +1,136 @@
+/*
+VOICE   a newspaper food-desk guide: confident, factual, every number sourced
+IDEA    a guest check: each card a ticket with a score stamped in the corner
+PICTURE the city itself: 158 neighbourhoods as the map, dots inked by score
+COLOUR  paper white, ink, one tomato accent; Okabe-Ito blue/orange/purple for crowd/critic/buzz
+TYPE    Sofia Sans Condensed for scores, Figtree for everything else
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfaf7,#121110);--card:light-dark(#ffffff,#1c1a18);--ink:light-dark(#17130f,#f2eee8);
+  --mute:light-dark(#615a52,#b2aaa0);--line:light-dark(#e6e1d8,#33302c);--acc:light-dark(#d9381e,#ff6a4d);
+  --acc-ink:#fff;--soft:light-dark(#f3efe8,#24211e);
+  --crowd:light-dark(#0072b2,#56b4e9);--critic:light-dark(#c77800,#e69f00);--buzz:light-dark(#a8508a,#cc79a7);
+  --warn:light-dark(#8a5a00,#ffc24d);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px max(2vw,14px) 8px;border-bottom:1px solid var(--line);background:var(--bg)}
+.brand h1{font:800 30px/1.05 "Sofia Sans Condensed",Figtree,sans-serif;margin:0;letter-spacing:-.01em}
+.brand .sub{margin:2px 0 0;color:var(--mute);font-size:13px}
+.search input{width:100%;height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;background:var(--card);font-size:16px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.ghost{background:transparent}
+.btn.wide{width:100%;margin:8px 0 24px}
+.pill{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:12px;line-height:20px;text-align:center}
+.presets{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.presets button{flex:none;height:36px;padding:0 14px;border-radius:18px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:500;font-size:14px}
+.presets button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.presets .ghost{color:var(--mute)}
+
+.tabs{display:none}
+.layout{flex:1;display:grid;grid-template-columns:minmax(360px,460px) minmax(0,1fr);min-height:0;position:relative}
+.list-pane{overflow-y:auto;padding:10px 14px 0;border-right:1px solid var(--line)}
+.map-pane{position:relative;min-height:300px}
+#map{position:absolute;inset:0}
+.list-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+#count{margin:0;font-size:14px;color:var(--mute)}
+.sort{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.sort select{height:36px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);padding:0 8px;font-size:15px}
+.live-bar{font-size:13px;color:var(--mute);background:var(--soft);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;position:relative}
+.card:hover,.card.hl{border-color:var(--ink)}
+.card h3{margin:0;font-size:17px;line-height:1.25;font-weight:700}
+.card .meta{margin:0;color:var(--mute);font-size:13.5px}
+.card .row2{grid-column:2}
+.ring{width:64px;height:64px;grid-row:span 3;position:relative}
+.ring svg{width:64px;height:64px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 24px/1 "Sofia Sans Condensed",sans-serif}
+.ring small{position:absolute;bottom:-2px;left:0;right:0;text-align:center;font-size:10px;color:var(--mute);white-space:nowrap}
+.ring.none b{font-size:15px;color:var(--mute);font-weight:700}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) 28px;gap:2px 6px;align-items:center;font-size:12px;color:var(--mute);margin-top:4px;max-width:300px}
+.bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.bd{font-size:12px;line-height:20px;padding:0 7px;border-radius:5px;background:var(--soft);white-space:nowrap}
+.bd.mi{background:var(--acc);color:var(--acc-ink);font-weight:700}
+.bd.cr{background:color-mix(in srgb,var(--critic) 22%,transparent)}
+.bd.bz{background:color-mix(in srgb,var(--buzz) 22%,transparent)}
+.bd.warn{color:var(--warn);border:1px solid currentColor;background:transparent}
+.bd.bad{color:var(--bad);border:1px solid currentColor;background:transparent}
+.cmp{position:absolute;top:10px;right:10px;font-size:12px;color:var(--mute);display:flex;gap:4px;align-items:center}
+.cmp input{width:18px;height:18px}
+.plat{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin-top:6px}
+.plat span{white-space:nowrap}
+.empty{padding:30px 10px;text-align:center;color:var(--mute)}
+
+.drawer{position:absolute;z-index:20;top:0;left:0;bottom:0;width:min(460px,100%);background:var(--bg);border-right:1px solid var(--line);overflow-y:auto;padding:12px 16px 40px;box-shadow:8px 0 30px rgb(0 0 0/.12)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}
+.drawer h2{font:800 24px/1 "Sofia Sans Condensed",sans-serif;margin:6px 0}
+.drawer fieldset{border:0;border-top:1px solid var(--line);margin:10px 0 0;padding:10px 0 0}
+.drawer legend{font-weight:700;font-size:14px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{color:inherit;opacity:.65}
+.drawer select,.drawer input[type=time]{height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);padding:0 8px;font-size:16px;width:100%}
+.slider{display:grid;grid-template-columns:70px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:14px}
+.slider input{width:100%;height:32px;accent-color:var(--acc)}
+.note{font-size:12.5px;color:var(--mute);margin:6px 0 0}
+.x{width:44px;height:44px;border:0;background:transparent;font-size:28px;cursor:pointer;color:var(--mute)}
+
+.sheet{position:fixed;inset:0;z-index:50;background:rgb(0 0 0/.35);display:flex;justify-content:flex-end}
+.sheet-card{background:var(--bg);width:min(620px,100%);height:100%;overflow-y:auto;padding:18px 22px 40px;position:relative}
+.sheet-card .x{position:absolute;top:8px;right:8px}
+.sheet h2{font:800 34px/1.05 "Sofia Sans Condensed",sans-serif;margin:4px 44px 4px 0;text-wrap:balance}
+.sheet h3{font-size:15px;margin:22px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.big{display:flex;gap:18px;align-items:center;margin:12px 0}
+.big .ring,.big .ring svg{width:96px;height:96px}
+.big .ring b{font-size:38px}
+.why{font-size:15px;margin:8px 0}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}
+table.t td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sheet a{color:var(--acc)}
+.kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 10px;font-size:14px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+pre.hrs{font:14px/1.5 Figtree,sans-serif;margin:0;white-space:pre-wrap}
+.about{font-size:15px}.about h3{margin-top:24px}.about li{margin:4px 0}
+
+.tray{position:fixed;z-index:30;bottom:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:14px;display:flex;gap:10px;align-items:center;max-width:calc(100% - 20px);box-shadow:0 8px 30px rgb(0 0 0/.25)}
+.tray #compareNames{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tray .btn.ghost{color:var(--bg);border-color:transparent}
+
+.legend{position:absolute;left:10px;bottom:28px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;display:flex;gap:10px;flex-wrap:wrap;max-width:calc(100% - 20px)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.basemap{position:absolute;right:10px;top:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;display:flex;gap:6px;align-items:center}
+.maplibregl-popup-content{background:var(--card);color:var(--ink);font:14px Figtree,sans-serif;border-radius:8px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);padding:6px max(2vw,14px);border-top:1px solid var(--line)}
+.foot a{color:var(--ink)}
+
+@media (max-width:860px){
+  .top{grid-template-columns:minmax(0,1fr)}
+  .brand h1{font-size:26px}
+  .actions .btn{flex:1;padding:0 10px}
+  .tabs{display:flex;border-bottom:1px solid var(--line)}
+  .tabs button{flex:1;height:44px;border:0;background:transparent;font-weight:600;border-bottom:3px solid transparent}
+  .tabs button[aria-selected=true]{border-bottom-color:var(--acc)}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .list-pane{border-right:0}
+  .layout[data-view=list] .map-pane{display:none}
+  .layout[data-view=map] .list-pane{display:none}
+  .kv{grid-template-columns:120px minmax(0,1fr)}
+  .foot{font-size:11px;padding:4px 14px;gap:2px 10px}
+}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.drawer{animation:slide .18s ease-out}@keyframes slide{from{transform:translateX(-12px);opacity:.6}}}

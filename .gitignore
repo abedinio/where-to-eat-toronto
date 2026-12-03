@@ -1,0 +1,9 @@
+.venv/
+data/raw/
+data/usage.json
+data/external_ids.json
+__pycache__/
+.pytest_cache/
+.DS_Store
+.claude/
+data/buzz/log_*.txt

@@ -1,0 +1,18 @@
+{
+ "built": "2026-12-03",
+ "count": 18512,
+ "dinesafe_window_start": "2023-11-10",
+ "critic_rows": 145,
+ "critic_status": {
+  "linked": 126,
+  "unlinked": 5,
+  "ambiguous": 2,
+  "outside_city": 12
+ },
+ "sources": {
+  "dinesafe": 10565,
+  "overture": 14239,
+  "osm": 8831
+ },
+ "overture_release": "2026-11-18.0"
+}

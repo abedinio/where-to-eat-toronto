@@ -1,0 +1,53 @@
+# Unified Score parameters (SPEC §4). Mirrored in web/js/score.js — keep the two in sync
+# (tests/test_score.py checks the JS constants against this file).
+current_year: 2026
+
+crowd:
+  platforms:
+    google:      {mu: 4.3, sigma: 0.35, m: 60, q: 1.0}
+    yelp:        {mu: 3.7, sigma: 0.55, m: 25, q: 1.0}
+    tripadvisor: {mu: 4.1, sigma: 0.45, m: 25, q: 0.0}   # 0 = show-only (ranking clause, R6). VERIFY before >0
+  per_review_sd: 1.0
+  mixed_reviews_z_gap: 1.2
+
+critic:
+  points:
+    michelin_2star: 99
+    michelin_1star: 95
+    michelin_bib: 86
+    michelin_recommended: 78
+    na50: 94
+    c100_base: 70          # 70 + 25 * (1 - (k-1)/99)
+    c100_span: 25
+    c100_new: 80
+    la_liste_floor: 80     # use La Liste score if >= 80, else 80
+    oad_min: 75
+    oad_max: 90
+    foodism: 72
+    toronto_life: 72
+    opentable: 0           # OpenTable is diner-based: crowd-adjacent, shown as a badge, not critic points
+  breadth_bonus_per_list: 2
+  breadth_max_lists: 3
+  decay_per_year: 0.85
+
+buzz:
+  weights: {news: 0.5, new_opening: 0.25, new_critic: 0.15, trends: 0.10}
+  new_opening_full_days: 180
+  new_opening_zero_days: 365
+  new_critic_z: 0.5
+  trending_badge_min: 90
+
+unified:
+  weights: {crowd: 0.60, critic: 0.30, buzz: 0.10}
+  safety_penalty: 0        # points subtracted for ⛔ closed-in-12-months (0 = off)
+
+confidence:
+  high_reviews: 300
+  high_platforms: 2
+  medium_reviews: 60
+
+views:
+  hidden_gem: {min_crowd: 85, max_reviews: 150}
+  best_value_min_u: 75
+
+shortlist_n: 40

@@ -1,0 +1,24 @@
+# Live crowd-rating providers (Phase 2). Keys come from environment variables, never from this file.
+#   GOOGLE_MAPS_API_KEY, YELP_API_KEY, TRIPADVISOR_API_KEY
+# A provider is used only when enabled AND its key is set.
+google:
+  enabled: true
+  budget_usd: 0            # monthly spend cap beyond the free tier; 0 = stay inside the free tier
+  free_calls_per_month: 1000          # Place Details Enterprise free cap (VERIFY: R18)
+  usd_per_1000: 20                    # Enterprise; Enterprise+Atmosphere is ~25 (VERIFY)
+  # attribute fields (outdoorSeating, servesVegetarianFood…) sit in the Atmosphere SKU — off by default
+  field_mask: "id,rating,userRatingCount,priceLevel,googleMapsUri,currentOpeningHours.openNow"
+  match_max_m: 75
+yelp:
+  enabled: false           # paid plans only after the 30-day trial (R3, R3b) — off by default
+  budget_usd: 0
+  free_calls_per_month: 0
+  usd_per_1000: 7.99
+  cache_ttl_hours: 24      # VERIFY in Yelp API Terms; test_terms.py checks this is <= 24
+tripadvisor:
+  enabled: false
+  budget_usd: 0
+  free_calls_per_month: 1000          # self-serve API (VERIFY: R5, R19)
+  usd_per_1000: 0
+  blend: false             # terms bar altering ranking order (R6): show-only
+timeout_s: 6
