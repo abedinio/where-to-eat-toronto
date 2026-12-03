@@ -22,6 +22,7 @@
   <div class="actions">
     <button type="button" id="nearMe" class="btn">Near me</button>
     <button type="button" id="filtersBtn" class="btn" aria-expanded="false" aria-controls="drawer">Filters <span id="fcount" class="pill" hidden></span></button>
+    <button type="button" id="insightsBtn" class="btn">Insights</button>
     <button type="button" id="decide" class="btn primary">Decide for me</button>
   </div>
   <nav class="presets" aria-label="Presets">
@@ -32,6 +33,8 @@
     <button type="button" data-preset="critics">Critics' picks</button>
     <button type="button" data-preset="new">New openings</button>
     <button type="button" data-preset="patio">Patios</button>
+    <button type="button" data-preset="classics">Long-standing</button>
+    <button type="button" id="soonBtn">Opening soon</button>
     <button type="button" data-preset="reset" class="ghost">Reset</button>
   </nav>
 </header>
@@ -71,7 +74,8 @@
   <section id="mapPane" class="map-pane" aria-label="Map">
     <div id="map" role="application" aria-label="Map of matching restaurants. Use the list for keyboard access."></div>
     <div class="legend" id="legend"></div>
-    <label class="basemap"><input type="checkbox" id="basemap"> Street basemap</label>
+    <div class="basemap"><label><input type="checkbox" id="basemap"> Street basemap</label>
+      <label><input type="checkbox" id="soonLayer"> Opening soon (permits)</label></div>
   </section>
 </main>
 

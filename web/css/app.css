@@ -114,7 +114,23 @@ pre.hrs{font:14px/1.5 Figtree,sans-serif;margin:0;white-space:pre-wrap}
 
 .legend{position:absolute;left:10px;bottom:28px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;display:flex;gap:10px;flex-wrap:wrap;max-width:calc(100% - 20px)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
-.basemap{position:absolute;right:10px;top:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;display:flex;gap:6px;align-items:center}
+.basemap{position:absolute;right:10px;top:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;display:grid;gap:4px}
+.basemap label{display:flex;gap:6px;align-items:center}
+.ins h3{margin-top:26px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font:800 30px/1.05 "Sofia Sans Condensed",sans-serif}
+.kpi span{font-size:13px;color:var(--mute)}
+.hb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:4px 8px;align-items:center;font-size:13.5px}
+.hb .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .trk{height:14px;background:var(--soft);border-radius:3px;overflow:hidden}
+.hb .trk i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.hb .num{text-align:right;font-variant-numeric:tabular-nums}
+.cols{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--line);padding-top:8px}
+.cols i{flex:1;background:var(--acc);border-radius:2px 2px 0 0;min-height:1px;position:relative}
+.cols-x{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
+.soon li{margin:8px 0;font-size:14px}
+.presets #soonBtn{flex:none;height:36px;padding:0 14px;border-radius:18px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:500;font-size:14px}
 .maplibregl-popup-content{background:var(--card);color:var(--ink);font:14px Figtree,sans-serif;border-radius:8px}
 .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);padding:6px max(2vw,14px);border-top:1px solid var(--line)}
 .foot a{color:var(--ink)}

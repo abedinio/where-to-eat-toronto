@@ -24,6 +24,7 @@ from shapely.strtree import STRtree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from er.match import dedupe, link, name_sim  # noqa: E402
 from er.normalize import domain, haversine_m, norm_name, phone10, split_address  # noqa: E402
+import enrich  # noqa: E402
 import score as S  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -169,7 +170,7 @@ def load_dinesafe():
     out = []
     for est, r in last.iterrows():
         out.append(rec("dinesafe", est, r.estName, r.latitude, r.longitude, r.phone, r.address,
-                       dinesafe=dict(est_id=est,
+                       dinesafe=dict(est_id=est, olds=[int(r.oldEstId)] if pd.notna(r.oldEstId) else [],
                                      first=first_dt[est].strftime("%Y-%m-%d"),
                                      last=last_dt[est].strftime("%Y-%m-%d"),
                                      last_status=r.inspectionStatus,
@@ -421,6 +422,12 @@ def main():
     ents = kept
     log("inside City of Toronto:", len(ents))
 
+    # ---- 5b. extra free data: Bike Share docks, Wikipedia/Wikidata, DineSafe archive, building permits
+    enrich.bikeshare(ents)
+    enrich.wikipedia(ents)
+    ds_since = enrich.dinesafe_since()
+    soon = enrich.opening_soon(ents, TODAY)
+
     # ---- 6. patios: CaféTO + business licences
     caf = load_cafeto()
     cres = link([dict(**e) for e in ents], [rec("cafeto", i, c["name"], c["lat"], c["lon"], None, c["address"])
@@ -477,18 +484,25 @@ def main():
         ds_ = e.get("dinesafe") or {}
         cr = critic_entry(linked[e["rid"]]) if e["rid"] in linked else {}
         K = S.critic_score(cr) if cr else None
-        first_seen = ds_.get("first") if ds_.get("first", "") >= ds_floor else None
+        arch = [ds_since[o] for o in ds_.get("olds", []) if o in ds_since]
+        since_year = min([a[0] for a in arch] + ([int(ds_["first"][:4])] if ds_.get("first") else [])) or None \
+            if (arch or ds_.get("first")) else None
+        est_type = next((a[1] for a in arch if isinstance(a[1], str)), None)
+        # "new" = first inspection inside the current window AND no record in the 2001-2023 archive
+        first_seen = ds_.get("first") if ds_.get("first", "") >= ds_floor and not arch else None
         is_new = bool(first_seen and first_seen >= new_cut)
+        wk = e.get("wiki") or {}
         g = gdelt.get(e["rid"]) or {}
         rs = rss.get(e["rid"]) or {}
         news_30 = (g.get("n30") or 0) + (rs.get("n30") or 0) if (g or rs) else None
         news_90 = (g.get("n90") or 0) + (rs.get("n90") or 0) if (g or rs) else None
         new_critic = bool(cr.get("michelin_new") or cr.get("na50_new") or cr.get("c100_new_rank"))
         bz = S.buzz_score(news_30d=news_30, news_base=news_90, base_months=3,
-                          first_seen=first_seen if is_new else None, new_critic=new_critic, today=TODAY)
+                          first_seen=first_seen if is_new else None, new_critic=new_critic,
+                          trends_z=wk.get("tz"), today=TODAY)
         B = bz["B"] if bz else None
         # a place with no buzz signals at all gets no B (missing, not zero)
-        if bz and not (news_30 or is_new or new_critic):
+        if bz and not (news_30 or is_new or new_critic or (wk.get("tz") or 0) > 0):
             B = None
         chain = bool(e.get("brand")) or brand_counts[norm_name(e.get("brand") or e["name"])] >= 4
         lic = e.get("licence") or {}
@@ -513,7 +527,9 @@ def main():
             opentable_top100=bool(cr.get("opentable_top100")), toronto_life=bool(cr.get("toronto_life")),
             critic_links=[list(x) for x in cr.get("critic_links", [])], new_critic=new_critic,
             news_30d=news_30, news_90d=news_90, news_links=(g.get("links", []) + rs.get("links", []))[:6],
-            trends_idx=None,
+            trends_idx=wk.get("tz"), since_year=since_year, est_type=est_type,
+            bike_station=e.get("bike_station"), bike_min=e.get("bike_min"),
+            wiki_url=wk.get("url"), wiki_qid=wk.get("qid"), wiki_since=wk.get("since"), wiki_pv30=wk.get("pv30"),
             K=None if K is None else round(K, 1), B=None if B is None else round(B, 1),
             buzz_parts=bz["parts"] if bz and B is not None else None,
             price_hint=price,
@@ -542,7 +558,7 @@ def main():
     log("master rows:", len(df), "| with K:", df.K.notna().sum(), "| with B:", df.B.notna().sum(),
         "| new:", df.is_new.sum(), "| patio:", df.patio.sum())
 
-    write_web(rows, osm_by, hist_rows, critics, sheet, ds_window)
+    write_web(rows, osm_by, hist_rows, critics, sheet, ds_window, soon)
 
 
 def merge_dinesafe(e, d, history):
@@ -551,7 +567,8 @@ def merge_dinesafe(e, d, history):
                          first=min(a["first"], d["first"]), last=max(a["last"], d["last"]),
                          last_status=a["last_status"] if a["last"] >= d["last"] else d["last_status"],
                          closed_12m=a["closed_12m"] or d["closed_12m"],
-                         conditional_6m=a["conditional_6m"] or d["conditional_6m"])
+                         conditional_6m=a["conditional_6m"] or d["conditional_6m"],
+                         olds=sorted(set(a.get("olds", [])) | set(d.get("olds", []))))
     e["history"] = sorted((e.get("history") or []) + (history or []), key=lambda h: h["date"])
     e["sources"]["dinesafe"] = e["dinesafe"]["est_id"]
 
@@ -642,7 +659,7 @@ def price_hint(vtype, cuis, cr, chain, t):
     return 2
 
 
-def write_web(rows, osm_by, hist_rows, critics, sheet, ds_window):
+def write_web(rows, osm_by, hist_rows, critics, sheet, ds_window, soon=()):
     WEB.mkdir(parents=True, exist_ok=True)
     hist = defaultdict(list)
     for h in hist_rows:
@@ -665,7 +682,10 @@ def write_web(rows, osm_by, hist_rows, critics, sheet, ds_window):
                    tl=r["toronto_life"] or None, cl=r["critic_links"] or None, nc=r["new_critic"] or None,
                    n30=r["news_30d"], n90=r["news_90d"], nl=r["news_links"] or None,
                    K=r["K"], B=r["B"], bp=r["buzz_parts"], src=r["sources"], ae=r["active_evidence"],
-                   hi=hist.get(r["rid"])[-8:] if hist.get(r["rid"]) else None)
+                   hi=hist.get(r["rid"])[-8:] if hist.get(r["rid"]) else None,
+                   sy=r["since_year"], et=r["est_type"], bk=r["bike_station"], bkm=r["bike_min"],
+                   wk=r["wiki_url"], wq=r["wiki_qid"], wy=r["wiki_since"], pv=r["wiki_pv30"],
+                   tz=None if r["trends_idx"] is None else round(r["trends_idx"], 2))
         x.update({k: v for k, v in opt.items() if v not in (None, False, [], "")})
         out.append(x)
     # one JSON array, one record per line (diff-friendly, easy to inspect)
@@ -674,7 +694,9 @@ def write_web(rows, osm_by, hist_rows, critics, sheet, ds_window):
     meta = dict(built=TODAY.isoformat(), count=len(out), dinesafe_window_start=ds_window.isoformat(),
                 critic_rows=len(critics), critic_status=dict(Counter(s["status"] for s in sheet)),
                 sources={k: v for k, v in Counter(s for r in rows for s in r["sources"]).items()},
-                overture_release=overture_release())
+                overture_release=overture_release(), opening_soon=len(soon))
+    (WEB / "opening_soon.json").write_text(
+        "[\n" + ",\n".join(json.dumps(x, separators=(",", ":"), ensure_ascii=False) for x in soon) + "\n]\n")
     (WEB / "meta.json").write_text(json.dumps(meta, indent=1))
     log("wrote", WEB / "restaurants.json", f"{(WEB / 'restaurants.json').stat().st_size / 1e6:.1f} MB")
 

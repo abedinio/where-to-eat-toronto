@@ -16,11 +16,11 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
 const DEF = () => ({ q: "", cuisines: [], price: [], venue: [], diet: [], nb: "", dist: 0, open: "", at: "19:00", day: -1,
   knownHours: false, patio: false, res: false, groups: false, kids: false, dogs: false, wc: false, alc: false, late: false,
   michelin: false, critic: false, isNew: false, trending: false, gem: false, hideWarn: false, hideClosed: false,
-  hideChains: false, station: false, minConf: "", preset: "" });
+  hideChains: false, station: false, bike: false, classic: false, wiki: false, minConf: "", preset: "" });
 let F = Object.assign(DEF(), store.get("wse.filters", {}));
 let W = store.get("wse.weights", { crowd: 60, critic: 30, buzz: 10 });
 let SORT = store.get("wse.sort", "score");
-let ALL = [], META = {}, VIEW = [], PAGE = 40, ME = null, MAP = null, LIVE = new Map(), LIVE_OK = false, PROVIDERS = {};
+let SOON = [], ALL = [], META = {}, VIEW = [], PAGE = 40, ME = null, MAP = null, LIVE = new Map(), LIVE_OK = false, PROVIDERS = {};
 const CMP = new Set();
 
 // ---------------------------------------------------------------------------------------- scoring
@@ -69,9 +69,14 @@ function matches(r) {
   if (F.hideClosed && r.x12) return false;
   if (F.hideChains && r.ch) return false;
   if (F.station && !(r.sm <= 10)) return false;
+  if (F.bike && !(r.bkm <= 5)) return false;
+  if (F.classic && !isClassic(r)) return false;
+  if (F.wiki && !r.wk) return false;
   if (F.minConf) { const order = { low: 0, medium: 1, high: 2 }; if (order[r.$.conf] < order[F.minConf]) return false; }
   return true;
 }
+const sinceYear = (r) => Math.min(r.wy ? +r.wy : 9999, r.sy || 9999);
+const isClassic = (r) => sinceYear(r) <= 2010;
 const isGem = (r) => r.$.cr && r.$.cr.C >= Score.CFG.hidden_gem_min_crowd && r.$.cr.nEff < Score.CFG.hidden_gem_max_reviews && r.K == null && !r.ch;
 const evidence = (r) => (r.src?.length || 0) + (r.ae === "inspected" ? 1 : 0);
 const SORTERS = {
@@ -122,6 +127,8 @@ function badges(r) {
   if (r.$.cr && isGem(r)) b.push(`<span class="bd bz">Hidden gem</span>`);
   if (r.$.cr?.mixed) b.push(`<span class="bd warn">Mixed reviews</span>`);
   if (r.pa) b.push(`<span class="bd">Patio</span>`);
+  if (isClassic(r)) b.push(`<span class="bd" title="${r.wy ? "Founded (Wikidata)" : "First DineSafe inspection on record"}">Since ${sinceYear(r)}</span>`);
+  if (r.wk) b.push(`<span class="bd">Wikipedia</span>`);
   if (r.c6) b.push(`<span class="bd warn" title="Conditional pass in the last 6 months">⚠ Inspection</span>`);
   if (r.x12) b.push(`<span class="bd bad" title="Closed by DineSafe in the last 12 months">⛔ Closed by inspector (12 mo)</span>`);
   return b.join("");
@@ -184,7 +191,7 @@ function renderFilters() {
     <select id="nb" aria-label="Neighbourhood"><option value="">All 158 neighbourhoods</option>${NBS.map((n) => `<option ${F.nb === n ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>
     <div class="chips">${[0, 0.5, 1, 2, 5].map((d) => `<button type="button" class="chip" data-dist="${d}" aria-pressed="${F.dist === d}">${d ? d + " km" : "Any distance"}</button>`).join("")}</div>
     ${ME ? "" : `<p class="note">Distance needs “Near me”.</p>`}
-    <div class="chips">${toggle("station", "≤ 10 min walk to subway/LRT", c((r) => r.sm <= 10))}</div></fieldset>
+    <div class="chips">${toggle("station", "≤ 10 min walk to subway/LRT", c((r) => r.sm <= 10))}${toggle("bike", "≤ 5 min walk to Bike Share", c((r) => r.bkm <= 5))}</div></fieldset>
   <fieldset><legend>Cuisine</legend>${chipGroup("cuisines", cuis, F.cuisines)}</fieldset>
   <fieldset><legend>Type</legend>${chipGroup("venue", Object.entries(counts("v")).sort((a, b) => b[1] - a[1]), F.venue, (v) => ({ restaurant: "Restaurant", cafe: "Café", bar: "Bar & pub", bakery: "Bakery", dessert: "Dessert", fast_food: "Fast food" }[v] || v))}</fieldset>
   <fieldset><legend>Price</legend>${chipGroup("price", [1, 2, 3, 4].map((p) => [p, null]), F.price, (p) => PRICE[p])}<p class="note">Estimated from venue type and critic lists until live Google price levels are available.</p></fieldset>
@@ -198,7 +205,7 @@ function renderFilters() {
   <fieldset><legend>Critics, buzz & discovery</legend><div class="chips">
     ${toggle("michelin", "Michelin", c((r) => r.mi))}${toggle("critic", "Any critic list", c((r) => r.K != null || r.ot))}
     ${toggle("isNew", "New (≤ 6 months)", c((r) => r.nw && daysSince(r.fs) <= 183))}${toggle("trending", "Trending", c((r) => r.B >= 90))}
-    ${toggle("gem", "Hidden gems")}</div>${live}</fieldset>
+    ${toggle("gem", "Hidden gems")}${toggle("classic", "Long-standing (since 2010 or earlier)", c(isClassic))}${toggle("wiki", "Has a Wikipedia article", c((r) => r.wk))}</div>${live}</fieldset>
   <fieldset><legend>Health inspections & chains</legend><div class="chips">
     ${toggle("hideWarn", "Hide ⚠ conditional pass (6 mo)", c((r) => r.c6))}${toggle("hideClosed", "Hide ⛔ closed by inspector (12 mo)", c((r) => r.x12))}
     ${toggle("hideChains", "Hide chains", c((r) => r.ch))}</div></fieldset>
@@ -219,6 +226,7 @@ const PRESETS = {
   critics: () => ({ critic: true }),
   new: () => ({ isNew: true }),
   patio: () => ({ patio: true }),
+  classics: () => ({ classic: true }),
 };
 
 // ---------------------------------------------------------------------------------------- map
@@ -230,6 +238,7 @@ function initMap() {
     style: { version: 8, sources: {
       nb: { type: "geojson", data: "data/neighbourhoods.json" },
       pts: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+      soon: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
       osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 19, attribution: "© OpenStreetMap contributors" } },
       layers: [
         { id: "bg", type: "background", paint: { "background-color": dark ? "#151413" : "#efebe4" } },
@@ -240,6 +249,9 @@ function initMap() {
           "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, ["case", [">=", ["get", "s"], 0], 2.6, 1.2], 14, ["case", [">=", ["get", "s"], 0], 7, 4], 17, 10],
           "circle-color": ["step", ["get", "s"], "#a39d95", 0, "#f6c2ad", 60, "#f08f6e", 70, "#e0573a", 80, "#b8321a", 90, "#7f1d0e"],
           "circle-stroke-color": dark ? "#121110" : "#ffffff", "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 10, 0.2, 14, 1] } },
+        { id: "soon", type: "circle", source: "soon", layout: { visibility: "none" }, paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 3.5, 14, 8], "circle-color": dark ? "#56b4e9" : "#0072b2",
+          "circle-stroke-color": "#ffffff", "circle-stroke-width": 1.5 } },
       ] },
   });
   MAP.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
@@ -249,11 +261,21 @@ function initMap() {
   MAP.on("mouseleave", "pts", () => { MAP.getCanvas().style.cursor = ""; pop.remove(); });
   MAP.on("click", "pts", (e) => openDetail(e.features[0].properties.id));
   MAP.on("load", renderMap);
+  MAP.on("load", renderSoon);
+  MAP.on("click", "soon", (e) => { const p = e.features[0].properties; new maplibregl.Popup({ offset: 8 }).setLngLat(e.lngLat).setHTML(`<b>Opening soon${p.n ? ": " + esc(p.n) : ""}</b><br>${esc(p.a)}<br>${esc(p.use)} · permit ${esc(p.d)}`).addTo(MAP); });
+  MAP.on("mouseenter", "soon", () => { MAP.getCanvas().style.cursor = "pointer"; });
+  MAP.on("mouseleave", "soon", () => { MAP.getCanvas().style.cursor = ""; });
+  const sl = $("#soonLayer");
+  sl.onchange = () => { if (MAP.getLayer("soon")) MAP.setLayoutProperty("soon", "visibility", sl.checked ? "visible" : "none"); };
   const bm = $("#basemap");
   bm.checked = store.get("wse.basemap", false);   // OSM tiles: light personal use only (tile usage policy)
   const setBM = () => { if (!MAP.getLayer("osm")) return; MAP.setLayoutProperty("osm", "visibility", bm.checked ? "visible" : "none"); MAP.setPaintProperty("nb-fill", "fill-opacity", bm.checked ? 0.08 : 0.75); store.set("wse.basemap", bm.checked); };
   bm.onchange = setBM; MAP.on("load", setBM);
   $("#legend").innerHTML = [["#7f1d0e", "90+"], ["#b8321a", "80s"], ["#e0573a", "70s"], ["#f08f6e", "60s"], ["#f6c2ad", "<60"], ["#a39d95", "no score"]].map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join("");
+}
+function renderSoon() {
+  if (!MAP || !MAP.getSource("soon")) return;
+  MAP.getSource("soon").setData({ type: "FeatureCollection", features: SOON.map((x) => ({ type: "Feature", geometry: { type: "Point", coordinates: [x.lo, x.la] }, properties: x })) });
 }
 function renderMap() {
   if (!MAP || !MAP.getSource("pts")) return;
@@ -272,6 +294,8 @@ function why(r) {
   if (r.nw && daysSince(r.fs) <= 365) bits.push(`first inspected ${r.fs} (new opening)`);
   if (Hours.isOpen(r.hrs) === true) bits.push("open now");
   if (r.pa) bits.push("has a patio");
+  if (isClassic(r)) bits.push(`around since ${sinceYear(r)}`);
+  if (r.pv) bits.push(`${r.pv.toLocaleString()} Wikipedia views in 30 days`);
   if (r.sm <= 10) bits.push(`${r.sm} min walk from ${r.st}`);
   return bits.length ? bits.join("; ") + "." : "No critic, buzz or live crowd signal yet: it's listed from open data only.";
 }
@@ -307,6 +331,13 @@ function openDetail(id) {
     <h3>Critic lists</h3>${criticRows(r)}
     <h3>News & buzz</h3>${r.nl ? `<ul>${r.nl.map(([u, d, dt]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(d)}</a> <span class="meta">${esc(dt)}</span></li>`).join("")}</ul>` : `<p class="note">No tracked news mentions.</p>`}
     <h3>Health inspections (DineSafe)</h3>${r.hi ? `<table class="t"><tr><th>Date</th><th>Result</th><th class="n">Crucial</th><th class="n">Significant</th><th class="n">Minor</th></tr>${r.hi.slice().reverse().map(([d, st, c, sg, m]) => `<tr><td>${esc(d)}</td><td>${esc(st)}</td><td class="n">${c}</td><td class="n">${sg}</td><td class="n">${m}</td></tr>`).join("")}</table><p class="note">Inspections are a snapshot of food-safety compliance, not of food quality. <a href="https://www.toronto.ca/community-people/health-wellness-care/health-programs-advice/food-safety/dinesafe/" target="_blank" rel="noopener">City of Toronto DineSafe</a></p>` : `<p class="note">No DineSafe record linked.</p>`}
+    <h3>Background</h3><dl class="kv">
+      ${r.wy ? `<dt>Founded</dt><dd>${esc(r.wy)} <span class="meta">(Wikidata)</span></dd>` : ""}
+      ${r.sy ? `<dt>Inspected since</dt><dd>${esc(r.sy)} <span class="meta">(DineSafe, records from 2001)</span></dd>` : ""}
+      ${r.et ? `<dt>Licensed as</dt><dd>${esc(r.et)}</dd>` : ""}
+      ${r.wk ? `<dt>Wikipedia</dt><dd><a href="${esc(r.wk)}" target="_blank" rel="noopener">article</a>${r.pv != null ? ` · ${r.pv.toLocaleString()} views in 30 days` : ""}${r.tz != null ? ` · trend ${r.tz > 0 ? "+" : ""}${r.tz.toFixed(1)}σ` : ""}</dd>` : ""}
+      ${r.bk ? `<dt>Bike Share</dt><dd>${esc(r.bk)} (~${r.bkm} min walk)</dd>` : ""}
+      <dt>Rapid transit</dt><dd>${esc(r.st)} (~${r.sm} min walk)</dd></dl>
     <h3>Hours</h3>${r.hrs ? `<pre class="hrs">${esc(Hours.pretty(r.hrs))}</pre><p class="note">From OpenStreetMap; ${Hours.isOpen(r.hrs) === true ? "open now" : Hours.isOpen(r.hrs) === false ? "closed now" : "can't tell if open now"}.</p>` : `<p class="note">Unknown.</p>`}
     ${attrs.length ? `<h3>Details</h3><dl class="kv">${attrs.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v === true ? "yes" : v)}</dd>`).join("")}</dl>` : ""}
     <h3>Links</h3><p>${r.web ? `<a href="${esc(r.web)}" target="_blank" rel="noopener">Website</a> · ` : ""}<a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.google.com/maps/dir/?api=1&destination=${r.la},${r.lo}" target="_blank" rel="noopener">Directions</a> · <a href="https://www.yelp.ca/search?find_desc=${encodeURIComponent(r.n)}&find_loc=${encodeURIComponent((r.a || "") + " Toronto")}" target="_blank" rel="noopener">Yelp</a>${r.ph ? ` · Phone ${esc(r.ph.replace(/(\d{3})(\d{3})(\d{4})/, "($1) $2-$3"))}` : ""}</p>
@@ -344,6 +375,63 @@ function decide() {
   openDetail(pick.id);
   $("#sheetBody").insertAdjacentHTML("afterbegin", `<p class="live-bar"><b>Decided for you</b> from the top ${pool.length} matches (weighted by score²). Why this one: ${esc(why(pick))}</p>`);
 }
+function openSoon() {
+  $("#sheetBody").innerHTML = `<h2 id="sheetTitle">Opening soon</h2>
+    <p class="why">${SOON.length} spaces with an active City building permit to become a restaurant, café or bakery, filed in the last 18 months, where no food premises has been inspected since. Blue dots on the map.</p>
+    <ol class="soon">${SOON.map((x) => `<li><b>${esc(x.n || x.use)}</b> — ${esc(x.a)} <span class="meta">· ${esc(x.d)} · ${esc(x.st)}</span><br><span class="meta">${esc(x.desc)}</span></li>`).join("")}</ol>
+    <p class="note">Source: City of Toronto, Building Permits – Active Permits (OGL–Toronto), geocoded with the City's Address Points. A permit is not a promise to open.</p>`;
+  showSheet();
+  if (MAP?.getLayer("soon")) { $("#soonLayer").checked = true; MAP.setLayoutProperty("soon", "visibility", "visible"); }
+}
+function hbars(rows, max, fmt = (v) => v.toLocaleString()) {
+  max = max || Math.max(1, ...rows.map((r) => r[1]));
+  return `<div class="hb">${rows.map(([l, v, note]) => `<span class="lbl" title="${esc(l)}">${esc(l)}</span><span class="trk"><i style="width:${(100 * v / max).toFixed(1)}%"></i></span><span class="num">${esc(fmt(v))}${note ? ` <small class="meta">${esc(note)}</small>` : ""}</span>`).join("")}</div>`;
+}
+const top = (obj, n) => Object.entries(obj).sort((a, b) => b[1] - a[1]).slice(0, n);
+function openInsights() {
+  const V = VIEW, n = V.length || 1, cnt = (f) => V.filter(f).length, pct = (k) => `${Math.round((100 * k) / n)}%`;
+  const by = (key) => { const o = {}; for (const r of V) for (const v of [].concat(r[key] ?? [])) if (v != null) o[v] = (o[v] || 0) + 1; return o; };
+  // new openings per month, last 24 months (first DineSafe inspection, no archive record)
+  const months = []; const d0 = new Date(); d0.setDate(1);
+  for (let i = 23; i >= 0; i--) { const d = new Date(d0.getFullYear(), d0.getMonth() - i, 1); months.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`); }
+  const nm = Object.fromEntries(months.map((m) => [m, 0]));
+  for (const r of V) if (r.fs && r.fs.slice(0, 7) in nm) nm[r.fs.slice(0, 7)]++;
+  const maxM = Math.max(1, ...Object.values(nm));
+  // neighbourhood stats
+  const nbAll = by("nb");
+  const nbCrit = {}, nbWarn = {}, nbNew = {};
+  for (const r of V) { if (!r.nb) continue; if (r.K != null) nbCrit[r.nb] = (nbCrit[r.nb] || 0) + 1; if (r.c6) nbWarn[r.nb] = (nbWarn[r.nb] || 0) + 1; if (r.nw) nbNew[r.nb] = (nbNew[r.nb] || 0) + 1; }
+  const warnRate = Object.entries(nbAll).filter(([, v]) => v >= 40).map(([k, v]) => [k, Math.round((100 * (nbWarn[k] || 0)) / v)]).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const decades = {}; for (const r of V) { const y = sinceYear(r); if (y < 9999) { const dd = y < 2005 ? "2001–2004" : y < 2010 ? "2005–09" : y < 2015 ? "2010–14" : y < 2020 ? "2015–19" : y < 2024 ? "2020–23" : "2024+"; decades[dd] = (decades[dd] || 0) + 1; } }
+  const decOrder = ["2001–2004", "2005–09", "2010–14", "2015–19", "2020–23", "2024+"].filter((k) => decades[k]).map((k) => [k, decades[k]]);
+  const wiki = V.filter((r) => r.pv).sort((a, b) => b.pv - a.pv).slice(0, 8).map((r) => [r.n, r.pv]);
+  const scored = V.filter((r) => r.$.U != null).sort((a, b) => b.$.U - a.$.U).slice(0, 8).map((r) => [r.n, Math.round(r.$.U)]);
+  const filtered = V.length !== ALL.length;
+  $("#sheetBody").innerHTML = `<div class="ins"><h2 id="sheetTitle">Insights</h2>
+  <p class="why">${filtered ? `For your current filters: <b>${V.length.toLocaleString()}</b> of ${ALL.length.toLocaleString()} places.` : `All ${ALL.length.toLocaleString()} places in the City of Toronto.`} Change the filters and reopen to compare.</p>
+  <div class="kpis">
+    <div class="kpi"><b>${cnt((r) => r.nw && daysSince(r.fs) <= 183).toLocaleString()}</b><span>new in the last 6 months</span></div>
+    <div class="kpi"><b>${SOON.length}</b><span>opening soon (permits, citywide)</span></div>
+    <div class="kpi"><b>${cnt((r) => r.K != null).toLocaleString()}</b><span>on a critic list</span></div>
+    <div class="kpi"><b>${pct(cnt((r) => r.pa))}</b><span>have a patio</span></div>
+    <div class="kpi"><b>${pct(cnt((r) => r.c6))}</b><span>⚠ conditional pass, 6 months</span></div>
+    <div class="kpi"><b>${pct(cnt((r) => r.sm <= 10))}</b><span>≤ 10 min from subway/LRT</span></div>
+  </div>
+  <h3>New openings per month (first DineSafe inspection)</h3>
+  <div class="cols" role="img" aria-label="New openings per month, last 24 months">${months.map((m) => `<i style="height:${(100 * nm[m] / maxM).toFixed(1)}%" title="${m}: ${nm[m]}"></i>`).join("")}</div>
+  <div class="cols-x"><span>${months[0]}</span><span>${months[11]}</span><span>${months[23]}</span></div>
+  <p class="note">The last month is partial. Places whose ID appears in the 2001–2023 DineSafe archive aren't counted as new.</p>
+  <h3>Busiest neighbourhoods</h3>${hbars(top(nbAll, 10))}
+  <h3>Most critic-listed neighbourhoods</h3>${Object.keys(nbCrit).length ? hbars(top(nbCrit, 8)) : `<p class="note">No critic-listed places in this selection.</p>`}
+  <h3>Most new openings (12 months) by neighbourhood</h3>${Object.keys(nbNew).length ? hbars(top(nbNew, 8)) : `<p class="note">None in this selection.</p>`}
+  <h3>Cuisine mix</h3>${hbars(top(by("c"), 12))}
+  <h3>Highest share of ⚠ conditional passes (neighbourhoods with 40+ places)</h3>${warnRate.length ? hbars(warnRate, 100, (v) => v + "%") : `<p class="note">Not enough places in this selection.</p>`}
+  <h3>How long they've been around (first inspection or founding year)</h3>${hbars(decOrder)}
+  <h3>Top scores in this selection</h3>${scored.length ? hbars(scored, 100) : `<p class="note">No scored places.</p>`}
+  <h3>Most-read on Wikipedia (last 30 days)</h3>${wiki.length ? hbars(wiki) : `<p class="note">No Wikipedia-linked places in this selection.</p>`}
+  <p class="note">All figures are computed in your browser from the open data behind this dashboard.</p></div>`;
+  showSheet();
+}
 function openAbout() {
   const st = META.critic_status || {};
   $("#sheetBody").innerHTML = `<div class="about"><h2 id="sheetTitle">About this dashboard</h2>
@@ -359,7 +447,9 @@ function openAbout() {
   <li>© OpenStreetMap contributors, ODbL — cuisine, diet tags, hours, wheelchair, outdoor seating, reservations.</li>
   <li>City of Toronto open data (Open Government Licence – Toronto): DineSafe (inspections since ${esc(META.dinesafe_window_start)}), CaféTO, business licences (patio and seating conditions), 158 neighbourhoods, 25 wards, TTC GTFS.</li>
   <li>Critic facts entered by hand from public announcements: MICHELIN Guide Toronto & Region 2026, Canada's 100 Best 2026 (+ Best New), North America's 50 Best 2026, La Liste (2025 edition), OpenTable Top 100 Canada 2026, Foodism Toronto 2026. Only names, distinctions, ranks and years are stored.</li>
-  <li>News: GDELT DOC 2.0 API and RSS headlines from Toronto food media — counts and links only, never article text.</li></ul>
+  <li>News: GDELT DOC 2.0 API and RSS headlines from Toronto food media — counts and links only, never article text.</li>
+  <li>DineSafe historical archive 2001–2023 (“inspected since”, establishment type, and a stricter “new” flag), Building Permits – Active with Address Points (“opening soon”), Bike Share Toronto stations (all City of Toronto open data).</li>
+  <li>Wikidata (CC0) and Wikipedia page views (Wikimedia REST API): founding year, article link, and a page-view trend that stands in for Google Trends in the buzz score.</li></ul>
   <h3>Coverage and known gaps</h3><ul>
   <li>Critic rows linked to a place: ${st.linked || 0}; linked to several branches: ${st.ambiguous || 0}; outside the City: ${st.outside_city || 0}; not found in open data: ${st.unlinked || 0} (very new openings).</li>
   <li>Michelin 2026 “Recommended”: only the 11 new entries are included; the 54 returning ones weren't available from a public source we may use.</li>
@@ -456,6 +546,8 @@ function bind() {
   $("#compareGo").addEventListener("click", openCompare);
   $("#compareClear").addEventListener("click", () => { CMP.clear(); renderTray(); renderList(); });
   $("#decide").addEventListener("click", decide);
+  $("#insightsBtn").addEventListener("click", openInsights);
+  $("#soonBtn").addEventListener("click", openSoon);
   $("#aboutLink").addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", "#about"); openAbout(); });
   window.addEventListener("hashchange", () => { if (location.hash === "#about") openAbout(); });
   $("#nearMe").addEventListener("click", () => {
@@ -478,8 +570,9 @@ async function boot() {
   bind();
   initMap();
   try {
-    const [res, meta] = await Promise.all([fetch("data/restaurants.json"), fetch("data/meta.json").then((r) => r.json()).catch(() => ({}))]);
-    META = meta;
+    const [res, meta, soon] = await Promise.all([fetch("data/restaurants.json"), fetch("data/meta.json").then((r) => r.json()).catch(() => ({})),
+      fetch("data/opening_soon.json").then((r) => r.json()).catch(() => [])]);
+    META = meta; SOON = soon; renderSoon();
     const total = Number(res.headers.get("content-length")) || 0;
     const reader = res.body.getReader(); const chunks = []; let got = 0;
     for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.length; $("#sub").textContent = `Toronto · loading ${(got / 1e6).toFixed(1)}${total ? " of " + (total / 1e6).toFixed(1) : ""} MB of open data…`; }

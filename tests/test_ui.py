@@ -149,3 +149,22 @@ def test_live_ratings_path(browser, base_url):
     assert "Google Maps" in pg.text_content(".plat")
     assert "Live ratings on" in pg.text_content("#liveBar")
     ctx.close()
+
+
+def test_insights_and_opening_soon(page):
+    page.click("#insightsBtn")
+    page.wait_for_selector("#sheet:not([hidden])")
+    body = page.text_content("#sheetBody")
+    assert "New openings per month" in body and "Cuisine mix" in body
+    assert page.locator(".cols i").count() == 24
+    page.keyboard.press("Escape")
+    page.click("#soonBtn")
+    assert page.locator(".soon li").count() > 10
+    page.keyboard.press("Escape")
+
+
+def test_long_standing_preset(page):
+    page.click("[data-preset=classics]")
+    page.wait_for_timeout(400)
+    assert 100 < count(page) < 10000
+    assert "Since " in page.locator(".card .badges").first.text_content()

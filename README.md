@@ -40,7 +40,15 @@ Yelp and Tripadvisor are switched off in [config/providers.yaml](config/provider
 | City of Toronto CaféTO + business licences (*extra dataset*) | patios, 30+ seats ("groups") | 1,414 patios |
 | City neighbourhoods (158), wards (25), TTC GTFS | filters, walk time to the nearest subway or LRT station | — |
 | Critic lists (hand-entered, with source links) | critic score | 145 rows: 126 linked, 2 linked to several branches, 12 outside the City, 5 not found |
+| City DineSafe archive 2001–2023 (*extra*) | "inspected since" year, stricter "new opening" flag, licence type | 17,877 establishments |
+| City building permits (active) + address points (*extra*) | **Opening soon**: permits turning a non-food space into a restaurant, café or bar, filed in the last 18 months, not yet inspected | 142 sites |
+| Bike Share Toronto GBFS (*extra*) | nearest dock and walk time, "near Bike Share" filter | 1,076 stations |
+| Wikidata (CC0) + Wikimedia page views (*extra*) | founding year, Wikipedia link, 30-day views, page-view trend added to buzz | 79 of 110 linked |
 | Toronto food-media RSS (Streets of Toronto, Toronto Life, NOW, CP24, Daily Hive) | news buzz | 33 places mentioned in the last ~100 days |
+
+**Insights** (header button) summarises whatever is filtered: new openings per month, busiest and most
+critic-listed neighbourhoods, cuisine mix, ⚠ conditional-pass rates, age of places and most-read on Wikipedia.
+The **Long-standing** preset shows places inspected since 2010 or earlier (or founded then, per Wikidata).
 
 ## Gaps and substitutions
 
@@ -55,6 +63,8 @@ Yelp and Tripadvisor are switched off in [config/providers.yaml](config/provider
   Foursquare-sourced records (3,950 in the Toronto box).
 * **Missing from open data:** N.L. Ginzburg, Yan Dining Room, Belle Isle and Pasta Privato are critic-listed
   but in no open dataset yet. Add them with an `add_place` row in [data/overrides.csv](data/overrides.csv).
+* **Opening soon** is inferred from permit text. Some permits are renovations that never open, and the name is
+  shown only when the permit description quotes one.
 * **Prices** are estimates (from venue type and critic level) until live Google `priceLevel` is available.
 * **Trending:** no place currently reaches Buzz ≥ 90. That needs several news mentions concentrated in the last
   30 days. New openings alone reach about 84.
@@ -66,14 +76,14 @@ Yelp and Tripadvisor are switched off in [config/providers.yaml](config/provider
 ## Layout
 
 ```
-pipeline/  fetch_*.py, critics/, er/, taxonomy/, buzz_*.py, build_master.py, score.py, ids_google.py
+pipeline/  fetch_*.py, enrich.py, critics/, er/, taxonomy/, buzz_*.py, build_master.py, score.py, ids_google.py
 api/       live.py: Google, Yelp and Tripadvisor on demand; IDs-only storage; budget guard
 serve.py   static dashboard + /api/status + /api/live
 web/       index.html, js/app.js (UI), js/score.js (mirror of score.py), js/hours.js (OSM hours)
 config/    score.yaml (all score parameters), providers.yaml
 data/      critics/*.csv, overrides.csv, critic_links.csv (review sheet), restaurants.parquet, …
 docs/      TERMS_CHECKLIST.md
-tests/     score, ER, terms/budget/critics/DineSafe, Playwright UI (43 pass, 1 waits for labels)
+tests/     score, ER, terms/budget/critics/DineSafe, Playwright UI (48 pass, 1 waits for labels)
 ```
 
 Data © City of Toronto (Open Government Licence – Toronto) · © OpenStreetMap contributors (ODbL) · Overture
